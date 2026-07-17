@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NxtQR – Unified QR Platform & Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- QR Code Generator JS CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar Panel -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-glow"></div>
+                    <div class="logo-icon">
+                        <i data-lucide="qr-code"></i>
+                    </div>
+                    <span class="logo-text">Nxt<span>QR</span></span>
+                </div>
+                <button class="sidebar-toggle-btn" id="sidebar-collapse-btn">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <div class="menu-label">Main Menu</div>
+                <ul>
+                    <li class="menu-item active" data-tab="dashboard">
+                        <a href="#">
+                            <i data-lucide="layout-dashboard"></i>
+                            <span class="menu-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-tab="qr-codes">
+                        <a href="#">
+                            <i data-lucide="qr-code"></i>
+                            <span class="menu-text">My QR Codes</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-tab="qr-designer">
+                        <a href="#">
+                            <i data-lucide="palette"></i>
+                            <span class="menu-text">QR Designer</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-tab="analytics">
+                        <a href="#">
+                            <i data-lucide="trending-up"></i>
+                            <span class="menu-text">Analytics</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-tab="file-manager">
+                        <a href="#">
+                            <i data-lucide="folder-open"></i>
+                            <span class="menu-text">File Manager</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-tab="profile">
+                        <a href="#">
+                            <i data-lucide="contact"></i>
+                            <span class="menu-text">Digital Business Card</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="menu-label">Favorites & Folders</div>
+                <ul>
+                    <li class="menu-item" data-folder="favorites">
+                        <a href="#">
+                            <i data-lucide="star" class="text-warning"></i>
+                            <span class="menu-text">Favorites</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-folder="campaigns">
+                        <a href="#">
+                            <i data-lucide="folder"></i>
+                            <span class="menu-text">Summer Campaigns</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-folder="vcards">
+                        <a href="#">
+                            <i data-lucide="folder"></i>
+                            <span class="menu-text">Digital VCards</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="menu-label">Workspace</div>
+                <ul>
+                    <li class="menu-item" data-tab="team">
+                        <a href="#">
+                            <i data-lucide="users"></i>
+                            <span class="menu-text">Team Members</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-tab="settings">
+                        <a href="#">
+                            <i data-lucide="settings"></i>
+                            <span class="menu-text">Settings</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-tab="help">
+                        <a href="#">
+                            <i data-lucide="help-circle"></i>
+                            <span class="menu-text">Help & Docs</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-quick-profile">
+                    <img src="image.webp" alt="User Avatar" class="quick-avatar">
+                    <div class="profile-meta">
+                        <span class="name">PATIL BHAGATH SAI</span>
+                        <span class="role">Enterprise Plan</span>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logout-trigger">
+                    <i data-lucide="log-out"></i>
+                    <span class="menu-text">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <header class="top-nav">
+                <div class="nav-left">
+                    <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="search-bar-container" id="nav-search-trigger">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search QRs, domains, settings... (Ctrl + K)" readonly>
+                        <span class="search-shortcut">/</span>
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <!-- Notification Trigger -->
+                    <div class="nav-action-wrapper">
+                        <button class="nav-action-btn" id="notification-bell-btn">
+                            <i data-lucide="bell"></i>
+                            <span class="badge" id="notification-badge">3</span>
+                        </button>
+                        <!-- Notifications Dropdown -->
+                        <div class="nav-dropdown notifications-dropdown" id="notifications-dropdown">
+                            <div class="dropdown-header">
+                                <h3>Notifications</h3>
+                                <button class="mark-read-btn" id="mark-all-read">Mark all read</button>
+                            </div>
+                            <div class="notifications-list" id="notifications-list">
+                                <!-- Loaded dynamically -->
+                            </div>
+                            <div class="dropdown-footer">
+                                <a href="#">View all alerts</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button class="nav-action-btn" id="theme-toggle-btn">
+                        <i data-lucide="moon" class="dark-icon"></i>
+                        <i data-lucide="sun" class="light-icon hide"></i>
+                    </button>
+
+                    <!-- User Profile Dropdown -->
+                    <div class="nav-action-wrapper">
+                        <div class="profile-trigger" id="profile-dropdown-btn">
+                            <img src="image.webp" alt="PATIL BHAGATH SAI" class="nav-avatar">
+                            <i data-lucide="chevron-down" class="chevron-profile"></i>
+                        </div>
+                        <div class="nav-dropdown profile-dropdown" id="profile-dropdown">
+                            <div class="dropdown-profile-header">
+                                <span class="profile-name">PATIL BHAGATH SAI</span>
+                                <span class="profile-email">pbs@nxtqr.com</span>
+                            </div>
+                            <div class="dropdown-divider"></div>
+                            <ul>
+                                <li><a href="#" class="profile-link" data-tab-link="profile"><i data-lucide="user"></i>My Profile</a></li>
+                                <li><a href="#" class="profile-link" data-tab-link="settings"><i data-lucide="settings"></i>Settings</a></li>
+                                <li><a href="#" class="profile-link" data-tab-link="team"><i data-lucide="users"></i>Manage Team</a></li>
+                                <li><a href="#" class="profile-link" data-tab-link="file-manager"><i data-lucide="database"></i>Usage Billing</a></li>
+                            </ul>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" class="logout-link" id="logout-menu-btn"><i data-lucide="log-out"></i>Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Pane (View 1) -->
+            <div class="page-pane active" id="pane-dashboard">
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div class="banner-overlay"></div>
+                    <div class="banner-content">
+                        <h1>Welcome back, <span class="gradient-text">PATIL BHAGATH SAI</span></h1>
+                        <p>Generate, customize, and analyze all of your dynamic and static QR codes from one premium dashboard interface.</p>
+                        <div class="banner-stats">
+                            <div class="b-stat"><i data-lucide="radio" class="pulse-icon text-accent"></i> <span>2 Dynamic Scans Active</span></div>
+                            <div class="b-stat"><i data-lucide="shield-check" class="text-success"></i> <span>All short URLs secure</span></div>
+                        </div>
+                    </div>
+                    <div class="banner-decor">
+                        <i data-lucide="qr-code"></i>
+                    </div>
+                </div>
+
+                <!-- KPI Metric Cards Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card glow-card">
+                        <div class="card-glow"></div>
+                        <div class="metric-header">
+                            <span class="title">Total QR Codes</span>
+                            <div class="icon-wrap bg-primary-glow">
+                                <i data-lucide="qr-code" class="text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="metric-body">
+                            <span class="value" id="kpi-total-qrs">1,248</span>
+                            <div class="change positive">
+                                <i data-lucide="arrow-up-right"></i>
+                                <span>12.4%</span>
+                            </div>
+                        </div>
+                        <div class="sparkline-container">
+                            <svg class="sparkline" viewBox="0 0 100 30">
+                                <path d="M0 25 Q15 5 30 18 T60 8 T90 20 T100 5" fill="none" stroke="var(--primary)" stroke-width="2.5" class="animated-path"></path>
+                            </svg>
+                        </div>
+                        <div class="metric-footer">
+                            <span>842 Dynamic • 406 Static</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glow-card">
+                        <div class="card-glow"></div>
+                        <div class="metric-header">
+                            <span class="title">Active Dynamic QRs</span>
+                            <div class="icon-wrap bg-secondary-glow">
+                                <i data-lucide="zap" class="text-secondary"></i>
+                            </div>
+                        </div>
+                        <div class="metric-body">
+                            <span class="value" id="kpi-dynamic-qrs">842</span>
+                            <div class="change positive">
+                                <i data-lucide="arrow-up-right"></i>
+                                <span>8.2%</span>
+                            </div>
+                        </div>
+                        <div class="sparkline-container">
+                            <svg class="sparkline" viewBox="0 0 100 30">
+                                <path d="M0 20 Q10 25 25 10 T50 15 T75 5 T100 12" fill="none" stroke="var(--secondary)" stroke-width="2.5" class="animated-path"></path>
+                            </svg>
+                        </div>
+                        <div class="metric-footer">
+                            <span>67.5% share of workspace</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glow-card">
+                        <div class="card-glow"></div>
+                        <div class="metric-header">
+                            <span class="title">Total Scans (Monthly)</span>
+                            <div class="icon-wrap bg-accent-glow">
+                                <i data-lucide="activity" class="text-accent"></i>
+                            </div>
+                        </div>
+                        <div class="metric-body">
+                            <span class="value" id="kpi-total-scans">42,910</span>
+                            <div class="change positive">
+                                <i data-lucide="arrow-up-right"></i>
+                                <span>24.8%</span>
+                            </div>
+                        </div>
+                        <div class="sparkline-container">
+                            <svg class="sparkline" viewBox="0 0 100 30">
+                                <path d="M0 28 Q20 20 40 25 T70 8 T90 5 T100 2" fill="none" stroke="var(--accent)" stroke-width="2.5" class="animated-path"></path>
+                            </svg>
+                        </div>
+                        <div class="metric-footer">
+                            <span>Today: 1,842 scans</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glow-card">
+                        <div class="card-glow"></div>
+                        <div class="metric-header">
+                            <span class="title">Average QR CTR</span>
+                            <div class="icon-wrap bg-success-glow">
+                                <i data-lucide="target" class="text-success"></i>
+                            </div>
+                        </div>
+                        <div class="metric-body">
+                            <span class="value" id="kpi-ctr">78.6%</span>
+                            <div class="change positive">
+                                <i data-lucide="arrow-up-right"></i>
+                                <span>4.1%</span>
+                            </div>
+                        </div>
+                        <div class="sparkline-container">
+                            <svg class="sparkline" viewBox="0 0 100 30">
+                                <path d="M0 15 Q15 15 30 18 T60 12 T85 10 T100 8" fill="none" stroke="var(--success)" stroke-width="2.5" class="animated-path"></path>
+                            </svg>
+                        </div>
+                        <div class="metric-footer">
+                            <span>Scan to dynamic redirect rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Main Chart Card -->
+                <div class="chart-main-card glass-card">
+                    <div class="card-header-flex">
+                        <div>
+                            <h2>Scans & Analytics</h2>
+                            <p>Daily aggregates of scan traffic across active channels</p>
+                        </div>
+                        <div class="chart-controls">
+                            <button class="chart-filter-btn active" data-range="7days">7 Days</button>
+                            <button class="chart-filter-btn" data-range="30days">30 Days</button>
+                            <button class="chart-filter-btn" data-range="12months">12 Months</button>
+                        </div>
+                    </div>
+                    <div class="main-chart-canvas-container">
+                        <canvas id="scansLineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Activity Grid Split (Table vs Side Widgets) -->
+                <div class="dashboard-grid-split">
+                    <!-- Recent Activity Table -->
+                    <div class="activity-table-card glass-card">
+                        <div class="card-header-flex">
+                            <div>
+                                <h2>Recent QR Codes</h2>
+                                <p>Manage and monitor your recently created campaigns</p>
+                            </div>
+                            <div class="header-actions">
+                                <div class="table-search">
+                                    <i data-lucide="search"></i>
+                                    <input type="text" id="table-search-input" placeholder="Search QRs...">
+                                </div>
+                                <button class="btn btn-outline" id="btn-view-all-qrs">
+                                    <span>View All</span>
+                                </button>
+                                <button class="btn btn-primary" id="btn-create-qr-dash">
+                                    <i data-lucide="plus"></i>
+                                    <span>Create QR</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive-container">
+                            <table class="qr-activity-table" id="qr-activity-table">
+                                <thead>
+                                    <tr>
+                                        <th>QR Details</th>
+                                        <th>Type</th>
+                                        <th>Destination</th>
+                                        <th>Scans</th>
+                                        <th>Created</th>
+                                        <th>Status</th>
+                                        <th class="text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="qr-table-body">
+                                    <!-- Dynamic rows loaded by app.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Side Widgets (Pie Chart, Quick Actions, Map) -->
+                    <div class="side-widgets-column">
+                        <!-- Quick Actions -->
+                        <div class="quick-actions-card glass-card">
+                            <h3>Quick Generation</h3>
+                            <div class="quick-actions-grid">
+                                <button class="qa-item" data-qr-type="website">
+                                    <div class="qa-icon-wrap bg-primary-glow"><i data-lucide="globe"></i></div>
+                                    <span>Website Link</span>
+                                </button>
+                                <button class="qa-item" data-qr-type="whatsapp">
+                                    <div class="qa-icon-wrap bg-success-glow"><i data-lucide="phone"></i></div>
+                                    <span>WhatsApp</span>
+                                </button>
+                                <button class="qa-item" data-qr-type="pdf">
+                                    <div class="qa-icon-wrap bg-danger-glow"><i data-lucide="file-text"></i></div>
+                                    <span>PDF File</span>
+                                </button>
+                                <button class="qa-item" data-qr-type="wifi">
+                                    <div class="qa-icon-wrap bg-accent-glow"><i data-lucide="wifi"></i></div>
+                                    <span>WiFi Net</span>
+                                </button>
+                                <button class="qa-item" data-qr-type="upi">
+                                    <div class="qa-icon-wrap bg-warning-glow"><i data-lucide="credit-card"></i></div>
+                                    <span>UPI Pay</span>
+                                </button>
+                                <button class="qa-item" data-qr-type="maps">
+                                    <div class="qa-icon-wrap bg-primary-glow"><i data-lucide="map-pin"></i></div>
+                                    <span>Google Maps</span>
+                                </button>
+                                <button class="qa-item" data-qr-type="vcard">
+                                    <div class="qa-icon-wrap bg-secondary-glow"><i data-lucide="contact"></i></div>
+                                    <span>Digital Biz Card</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Traffic Source Pie Chart -->
+                        <div class="sources-card glass-card">
+                            <h3>Scans by Device / Source</h3>
+                            <div class="sources-chart-wrapper">
+                                <canvas id="sourcesPieChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Top Scan Locations Map Card -->
+                        <div class="map-card glass-card">
+                            <div class="map-header">
+                                <h3>Top Scan Locations</h3>
+                                <span class="badge bg-accent-glow">Live</span>
+                            </div>
+                            <div class="map-countries-list">
+                                <div class="country-row">
+                                    <div class="country-name"><span class="flag">🇺🇸</span> United States</div>
+                                    <div class="country-stats">
+                                        <span class="count">14,240</span>
+                                        <div class="progress-bar-wrap">
+                                            <div class="progress-bar" style="width: 45%; background: var(--primary);"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="country-row">
+                                    <div class="country-name"><span class="flag">🇬🇧</span> United Kingdom</div>
+                                    <div class="country-stats">
+                                        <span class="count">9,410</span>
+                                        <div class="progress-bar-wrap">
+                                            <div class="progress-bar" style="width: 30%; background: var(--secondary);"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="country-row">
+                                    <div class="country-name"><span class="flag">🇩🇪</span> Germany</div>
+                                    <div class="country-stats">
+                                        <span class="count">7,820</span>
+                                        <div class="progress-bar-wrap">
+                                            <div class="progress-bar" style="width: 25%; background: var(--accent);"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="country-row">
+                                    <div class="country-name"><span class="flag">🇮🇳</span> India</div>
+                                    <div class="country-stats">
+                                        <span class="count">5,440</span>
+                                        <div class="progress-bar-wrap">
+                                            <div class="progress-bar" style="width: 18%; background: var(--success);"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My QR Codes Grid Pane (View 2) -->
+            <div class="page-pane" id="pane-qr-codes">
+                <div class="pane-header">
+                    <div>
+                        <h1>My QR Codes</h1>
+                        <p>Fully search, filter, and manage your entire QR inventory.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-create-qr-tab-nav">
+                        <i data-lucide="plus"></i>
+                        <span>Create New QR</span>
+                    </button>
+                </div>
+
+                <div class="filter-toolbar glass-card">
+                    <div class="search-input-group">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="inventory-search-input" placeholder="Search QR name or URL...">
+                    </div>
+                    <div class="filter-groups">
+                        <select id="filter-type" class="filter-select">
+                            <option value="all">All Types</option>
+                            <option value="website">Website Link</option>
+                            <option value="whatsapp">WhatsApp</option>
+                            <option value="pdf">PDF File</option>
+                            <option value="wifi">WiFi Network</option>
+                            <option value="upi">UPI Payment</option>
+                            <option value="vcard">Digital Card</option>
+                        </select>
+                        <select id="filter-status" class="filter-select">
+                            <option value="all">All Statuses</option>
+                            <option value="active">Active</option>
+                            <option value="paused">Paused</option>
+                        </select>
+                        <select id="filter-sort" class="filter-select">
+                            <option value="newest">Newest Created</option>
+                            <option value="scans-desc">Most Scans</option>
+                            <option value="name-asc">Name A-Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Grid list of QR codes -->
+                <div class="qr-inventory-grid" id="qr-inventory-grid">
+                    <!-- Dynamic inventory cards loaded by app.js -->
+                </div>
+            </div>
+
+            <!-- QR Designer Pane (View 3) -->
+            <div class="page-pane" id="pane-qr-designer">
+                <div class="pane-header">
+                    <div>
+                        <h1>Custom QR Designer</h1>
+                        <p>Create branded QR codes with dynamic styling, frames, and analytics.</p>
+                    </div>
+                </div>
+
+                <!-- Customizer Grid Layout -->
+                <div class="designer-layout-grid">
+                    <!-- Control Settings Panel -->
+                    <div class="designer-settings-card glass-card">
+                        <!-- Accordion Section 1: Dynamic vs Static & Content -->
+                        <div class="settings-accordion active">
+                            <div class="accordion-header">
+                                <div class="header-title">
+                                    <i data-lucide="file-text"></i>
+                                    <span>1. Content & Type Selection</span>
+                                </div>
+                                <i data-lucide="chevron-down" class="chevron-acc"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="form-group">
+                                    <label>QR Type / Dynamic Redirect</label>
+                                    <div class="qr-type-segmented">
+                                        <button class="seg-btn active" data-type-seg="website"><i data-lucide="globe"></i><span>Link</span></button>
+                                        <button class="seg-btn" data-type-seg="wifi"><i data-lucide="wifi"></i><span>WiFi</span></button>
+                                        <button class="seg-btn" data-type-seg="whatsapp"><i data-lucide="message-square"></i><span>WhatsApp</span></button>
+                                        <button class="seg-btn" data-type-seg="upi"><i data-lucide="credit-card"></i><span>UPI</span></button>
+                                        <button class="seg-btn" data-type-seg="vcard"><i data-lucide="contact"></i><span>vCard</span></button>
+                                    </div>
+                                </div>
+
+                                <!-- Dynamic fields based on active button -->
+                                <div id="designer-type-fields">
+                                    <!-- Website fields -->
+                                    <div class="type-fields-group active" id="fields-website">
+                                        <div class="form-group">
+                                            <label for="input-website-url">Target URL</label>
+                                            <input type="url" id="input-website-url" placeholder="https://example.com/campaign" value="https://nxtqr.com/welcome">
+                                        </div>
+                                    </div>
+
+                                    <!-- WiFi fields -->
+                                    <div class="type-fields-group" id="fields-wifi">
+                                        <div class="form-group">
+                                            <label for="input-wifi-ssid">Network Name (SSID)</label>
+                                            <input type="text" id="input-wifi-ssid" placeholder="Office-WiFi-Guest">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="input-wifi-pass">Password</label>
+                                            <input type="password" id="input-wifi-pass" placeholder="Network Password">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="input-wifi-enc">Encryption Type</label>
+                                            <select id="input-wifi-enc">
+                                                <option value="WPA">WPA/WPA2</option>
+                                                <option value="WEP">WEP</option>
+                                                <option value="nopass">Unsecured</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <!-- WhatsApp fields -->
+                                    <div class="type-fields-group" id="fields-whatsapp">
+                                        <div class="form-group">
+                                            <label for="input-wa-num">Phone Number (with country code)</label>
+                                            <input type="tel" id="input-wa-num" placeholder="+15550199">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="input-wa-text">Pre-filled Message</label>
+                                            <textarea id="input-wa-text" placeholder="Hello, I'd like to inquire about your product!"></textarea>
+                                        </div>
+                                    </div>
+
+                                    <!-- UPI fields -->
+                                    <div class="type-fields-group" id="fields-upi">
+                                        <div class="form-group">
+                                            <label for="input-upi-id">UPI Virtual Payment Address (VPA)</label>
+                                            <input type="text" id="input-upi-id" placeholder="merchant@upi">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="input-upi-name">Payee Name</label>
+                                            <input type="text" id="input-upi-name" placeholder="NxtQR Technologies">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="input-upi-amount">Amount (Optional)</label>
+                                            <input type="number" id="input-upi-amount" placeholder="0.00">
+                                        </div>
+                                    </div>
+
+                                    <!-- vCard fields -->
+                                    <div class="type-fields-group" id="fields-vcard">
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="input-vc-first">First Name</label>
+                                                <input type="text" id="input-vc-first" placeholder="John">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="input-vc-last">Last Name</label>
+                                                <input type="text" id="input-vc-last" placeholder="Doe">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="input-vc-org">Company / Organization</label>
+                                            <input type="text" id="input-vc-org" placeholder="Acme Inc">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="input-vc-title">Job Title</label>
+                                            <input type="text" id="input-vc-title" placeholder="Lead Product Designer">
+                                        </div>
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="input-vc-phone">Mobile Phone</label>
+                                                <input type="tel" id="input-vc-phone" placeholder="+123456789">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="input-vc-email">Email Address</label>
+                                                <input type="email" id="input-vc-email" placeholder="john.doe@acme.com">
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="input-vc-url">Personal Website URL</label>
+                                            <input type="url" id="input-vc-url" placeholder="https://acme.com/team/john">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mt-3">
+                                    <label for="input-qr-label-name">QR Code Label Name (Internal Reference)</label>
+                                    <input type="text" id="input-qr-label-name" placeholder="Workspace Web Link" value="Workspace Web Link">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Section 2: Pattern Shape & Eye styling -->
+                        <div class="settings-accordion">
+                            <div class="accordion-header">
+                                <div class="header-title">
+                                    <i data-lucide="layout-grid"></i>
+                                    <span>2. Pattern & Corners Style</span>
+                                </div>
+                                <i data-lucide="chevron-down" class="chevron-acc"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="form-group">
+                                    <label>Grid Blocks Shape</label>
+                                    <div class="option-grid option-patterns">
+                                        <div class="opt-card active" data-pattern-val="square">
+                                            <div class="opt-pattern-preview pat-square"></div>
+                                            <span>Squares</span>
+                                        </div>
+                                        <div class="opt-card" data-pattern-val="dot">
+                                            <div class="opt-pattern-preview pat-dot"></div>
+                                            <span>Dots</span>
+                                        </div>
+                                        <div class="opt-card" data-pattern-val="classy">
+                                            <div class="opt-pattern-preview pat-classy"></div>
+                                            <span>Rounded Classy</span>
+                                        </div>
+                                        <div class="opt-card" data-pattern-val="liquid">
+                                            <div class="opt-pattern-preview pat-liquid"></div>
+                                            <span>Liquid Blob</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mt-3">
+                                    <label>Corner Eye Shape (Position Pattern)</label>
+                                    <div class="option-grid option-eyes">
+                                        <div class="opt-card active" data-eye-val="square">
+                                            <div class="opt-eye-preview eye-square"><span></span></div>
+                                            <span>Square Block</span>
+                                        </div>
+                                        <div class="opt-card" data-eye-val="rounded">
+                                            <div class="opt-eye-preview eye-rounded"><span></span></div>
+                                            <span>Soft Rounded</span>
+                                        </div>
+                                        <div class="opt-card" data-eye-val="circle">
+                                            <div class="opt-eye-preview eye-circle"><span></span></div>
+                                            <span>Smooth Circle</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Section 3: Color Palette & Gradients -->
+                        <div class="settings-accordion">
+                            <div class="accordion-header">
+                                <div class="header-title">
+                                    <i data-lucide="sliders"></i>
+                                    <span>3. Color Palette & Glow</span>
+                                </div>
+                                <i data-lucide="chevron-down" class="chevron-acc"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="form-group">
+                                    <label>Fill Style</label>
+                                    <div class="segmented-control fill-type-seg">
+                                        <button class="seg-btn active" data-fill-type="solid">Solid Color</button>
+                                        <button class="seg-btn" data-fill-type="gradient">Gradient Flow</button>
+                                    </div>
+                                </div>
+
+                                <div class="form-row mt-3">
+                                    <div class="form-group color-pick-group">
+                                        <label for="color-qr-fg">QR Main Color</label>
+                                        <div class="color-picker-wrapper">
+                                            <input type="color" id="color-qr-fg" value="#6366F1">
+                                            <input type="text" id="color-text-fg" value="#6366F1" maxlength="7">
+                                        </div>
+                                    </div>
+                                    <div class="form-group color-pick-group" id="grad-color-container" style="display: none;">
+                                        <label for="color-qr-grad">Gradient Endpoint</label>
+                                        <div class="color-picker-wrapper">
+                                            <input type="color" id="color-qr-grad" value="#06B6D4">
+                                            <input type="text" id="color-text-grad" value="#06B6D4" maxlength="7">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mt-3" id="gradient-direction-container" style="display: none;">
+                                    <label for="select-gradient-dir">Gradient Direction</label>
+                                    <select id="select-gradient-dir">
+                                        <option value="linear-lr">Horizontal (Left to Right)</option>
+                                        <option value="linear-tb">Vertical (Top to Bottom)</option>
+                                        <option value="diagonal">Diagonal (Top-Left to Bottom-Right)</option>
+                                        <option value="radial">Radial Glow (Center Outward)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-row mt-3">
+                                    <div class="form-group color-pick-group">
+                                        <label for="color-qr-bg">Background Fill</label>
+                                        <div class="color-picker-wrapper">
+                                            <input type="color" id="color-qr-bg" value="#ffffff">
+                                            <input type="text" id="color-text-bg" value="#ffffff" maxlength="7">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row mt-3">
+                                    <div class="form-group">
+                                        <label for="range-qr-glow">Soft Neon Glow (Spread)</label>
+                                        <input type="range" id="range-qr-glow" min="0" max="30" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="color-qr-glow">Glow Highlight Color</label>
+                                        <div class="color-picker-wrapper">
+                                            <input type="color" id="color-qr-glow" value="#6366F1">
+                                            <input type="text" id="color-text-glow" value="#6366F1" maxlength="7">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Section 4: Outer Bounding Frames -->
+                        <div class="settings-accordion">
+                            <div class="accordion-header">
+                                <div class="header-title">
+                                    <i data-lucide="frame"></i>
+                                    <span>4. Framed Call To Action</span>
+                                </div>
+                                <i data-lucide="chevron-down" class="chevron-acc"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="form-group">
+                                    <label>Select Frame Theme</label>
+                                    <div class="option-grid option-frames">
+                                        <div class="opt-card active" data-frame-val="none">
+                                            <div class="opt-frame-preview fr-none"><span>QR Only</span></div>
+                                            <span>No Frame</span>
+                                        </div>
+                                        <div class="opt-card" data-frame-val="banner-bottom">
+                                            <div class="opt-frame-preview fr-bottom"><span></span></div>
+                                            <span>Label Banner</span>
+                                        </div>
+                                        <div class="opt-card" data-frame-val="phone-outline">
+                                            <div class="opt-frame-preview fr-phone"><span></span></div>
+                                            <span>Smart Device</span>
+                                        </div>
+                                        <div class="opt-card" data-frame-val="ring-border">
+                                            <div class="opt-frame-preview fr-ring"><span></span></div>
+                                            <span>Modern Ring</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mt-3" id="frame-text-container" style="display: none;">
+                                    <label for="input-frame-text">Call to Action Text</label>
+                                    <input type="text" id="input-frame-text" value="SCAN ME" maxlength="20">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Accordion Section 5: Brand Center Logo Overlay -->
+                        <div class="settings-accordion">
+                            <div class="accordion-header">
+                                <div class="header-title">
+                                    <i data-lucide="image"></i>
+                                    <span>5. Brand Logo Overlay</span>
+                                </div>
+                                <i data-lucide="chevron-down" class="chevron-acc"></i>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="form-group">
+                                    <label>Add Brand Identity</label>
+                                    <div class="logo-source-toggle segmented-control">
+                                        <button class="seg-btn active" data-logo-src="presets">System Presets</button>
+                                        <button class="seg-btn" data-logo-src="upload">Custom File</button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mt-3" id="logo-presets-grid">
+                                    <label>Choose Preset Brand</label>
+                                    <div class="preset-logos-container">
+                                        <div class="logo-preset active" data-preset-val="none">
+                                            <span>None</span>
+                                        </div>
+                                        <div class="logo-preset" data-preset-val="nxtqr">
+                                            <i data-lucide="qr-code" class="text-primary"></i>
+                                        </div>
+                                        <div class="logo-preset" data-preset-val="globe">
+                                            <i data-lucide="globe" class="text-accent"></i>
+                                        </div>
+                                        <div class="logo-preset" data-preset-val="wifi">
+                                            <i data-lucide="wifi" class="text-success"></i>
+                                        </div>
+                                        <div class="logo-preset" data-preset-val="lock">
+                                            <i data-lucide="shield-check" class="text-warning"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mt-3" id="logo-upload-container" style="display: none;">
+                                    <label for="input-logo-file">Upload Image (PNG/JPEG recommendation)</label>
+                                    <div class="file-drop-area">
+                                        <i data-lucide="upload-cloud"></i>
+                                        <span>Click or Drag & Drop File</span>
+                                        <input type="file" id="input-logo-file" accept="image/*">
+                                    </div>
+                                    <div id="uploaded-logo-preview" style="display: none;">
+                                        <span class="file-name">my-logo.png</span>
+                                        <button class="remove-logo-btn" id="remove-uploaded-logo"><i data-lucide="x"></i></button>
+                                    </div>
+                                </div>
+
+                                <div class="form-row mt-3" id="logo-settings-row" style="display: none;">
+                                    <div class="form-group">
+                                        <label for="range-logo-size">Overlay Scale (Ratio)</label>
+                                        <input type="range" id="range-logo-size" min="15" max="30" value="22">
+                                    </div>
+                                    <div class="form-group mt-4">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="check-logo-backing" checked>
+                                            <span>Smart transparent backing</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Renderer Panel -->
+                    <div class="designer-preview-column">
+                        <div class="preview-sticky-card glass-card">
+                            <div class="preview-header">
+                                <span class="badge bg-primary-glow">Live Generation Canvas</span>
+                                <div class="canvas-bg-switches">
+                                    <button class="bg-switch-btn active" data-bg-theme="dark" title="Dark Dashboard View"><i data-lucide="moon"></i></button>
+                                    <button class="bg-switch-btn" data-bg-theme="light" title="Light Paper View"><i data-lucide="sun"></i></button>
+                                    <button class="bg-switch-btn" data-bg-theme="transparent" title="Checkered Alpha Pattern"><i data-lucide="grid"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Floating QR Wrapper with glows and borders -->
+                            <div class="qr-canvas-outer-wrapper theme-dark" id="qr-preview-wrapper">
+                                <div class="qr-neon-pulse" id="qr-preview-glow"></div>
+                                <div class="canvas-inner">
+                                    <canvas id="qrCanvas" width="360" height="360"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Export details -->
+                            <div class="export-actions-grid">
+                                <div class="form-group col-span-2">
+                                    <label for="select-export-res">Output Export Resolution</label>
+                                    <select id="select-export-res">
+                                        <option value="1">Standard (512 x 512px)</option>
+                                        <option value="2" selected>Medium HD (1024 x 1024px)</option>
+                                        <option value="4">Ultra Print HD (2048 x 2048px)</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-outline" id="btn-export-svg">
+                                    <i data-lucide="file-code"></i>
+                                    <span>Export SVG</span>
+                                </button>
+                                <button class="btn btn-primary" id="btn-export-png">
+                                    <i data-lucide="download"></i>
+                                    <span>Save & Export PNG</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Analytics Pane (View 4) -->
+            <div class="page-pane" id="pane-analytics">
+                <div class="pane-header">
+                    <div>
+                        <h1>Global Scans Analytics</h1>
+                        <p>Enterprise aggregates, click heatmaps, and referrer tracking.</p>
+                    </div>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="title">Total Hits (Yearly)</span>
+                            <i data-lucide="bar-chart-2" class="text-primary"></i>
+                        </div>
+                        <div class="metric-body">
+                            <span class="value">422,910</span>
+                            <span class="subtext">Accumulated scan instances</span>
+                        </div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="title">Unique Clients</span>
+                            <i data-lucide="users" class="text-secondary"></i>
+                        </div>
+                        <div class="metric-body">
+                            <span class="value">184,310</span>
+                            <span class="subtext">Unique client browser agents</span>
+                        </div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="title">API Integration Queries</span>
+                            <i data-lucide="cpu" class="text-accent"></i>
+                        </div>
+                        <div class="metric-body">
+                            <span class="value">1,402 / min</span>
+                            <span class="subtext">Current live web-hook callbacks</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analytics-charts-layout mt-4">
+                    <div class="chart-main-card glass-card">
+                        <div class="card-header-flex">
+                            <h3>Referrals & Platforms</h3>
+                        </div>
+                        <div style="height: 300px; position: relative;">
+                            <canvas id="referralsBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Manager Pane (View 5) -->
+            <div class="page-pane" id="pane-file-manager">
+                <div class="pane-header">
+                    <div>
+                        <h1>Brand Asset Library</h1>
+                        <p>Manage logos, dynamic PDF assets, and static uploads linked to QRs.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-upload-asset">
+                        <i data-lucide="upload"></i>
+                        <span>Upload File</span>
+                    </button>
+                </div>
+                
+                <div class="file-grid glass-card">
+                    <div class="file-grid-header">
+                        <span>Name</span>
+                        <span>Linked QR</span>
+                        <span>Size</span>
+                        <span>Date Uploaded</span>
+                        <th class="text-right">Actions</th>
+                    </div>
+                    <div class="file-grid-row">
+                        <div class="file-name-cell"><i data-lucide="file-text" class="text-danger"></i> Q3-Promo-Flyer.pdf</div>
+                        <div>Q3 Dynamic Promo</div>
+                        <div>4.2 MB</div>
+                        <div>Jul 10, 2026</div>
+                        <div class="text-right"><button class="btn-icon"><i data-lucide="trash-2"></i></button></div>
+                    </div>
+                    <div class="file-grid-row">
+                        <div class="file-name-cell"><i data-lucide="image" class="text-primary"></i> Company-Brand-Logo.png</div>
+                        <div>Corporate Link QR</div>
+                        <div>240 KB</div>
+                        <div>Jun 18, 2026</div>
+                        <div class="text-right"><button class="btn-icon"><i data-lucide="trash-2"></i></button></div>
+                    </div>
+                    <div class="file-grid-row">
+                        <div class="file-name-cell"><i data-lucide="file" class="text-warning"></i> Menu-Items-List.json</div>
+                        <div>Restaurant QR</div>
+                        <div>12 KB</div>
+                        <div>May 05, 2026</div>
+                        <div class="text-right"><button class="btn-icon"><i data-lucide="trash-2"></i></button></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Digital Business Card Pane -->
+            <div class="page-pane" id="pane-profile">
+                <div class="pane-header">
+                    <div>
+                        <h1>Digital Business Card</h1>
+                        <p>Manage public links, profiles, and scan redirect pathways.</p>
+                    </div>
+                </div>
+                
+                <!-- Profile Header Card (Glassmorphic) -->
+                <div class="profile-header-card glass-card mb-4 p-4">
+                    <div class="profile-header-flex">
+                        <img src="image.webp" alt="PATIL BHAGATH SAI" class="profile-header-avatar">
+                        <div class="profile-header-info">
+                            <h2>PATIL BHAGATH SAI</h2>
+                            <p class="profile-header-subtitle">pbs@nxtqr.com</p>
+                            <span class="badge bg-primary-glow">Enterprise Owner</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact & Social Links Section -->
+                <div class="social-links-section">
+                    <div class="section-title">
+                        <i data-lucide="at-sign" class="text-accent"></i>
+                        <span>Contact & Social Links</span>
+                    </div>
+                    <div class="social-links-grid">
+                        <div class="social-link-card glass-card">
+                            <div class="card-left">
+                                <div class="icon-container mail-theme">
+                                    <i data-lucide="mail"></i>
+                                </div>
+                                <div class="text-container">
+                                    <span class="label">Email</span>
+                                    <span class="value">patilbhagath07@gmail.com</span>
+                                </div>
+                            </div>
+                            <button class="copy-social-btn" data-copy="patilbhagath07@gmail.com" title="Copy to clipboard">
+                                <i data-lucide="copy"></i>
+                            </button>
+                        </div>
+
+                        <div class="social-link-card glass-card">
+                            <div class="card-left">
+                                <div class="icon-container linkedin-theme">
+                                    <i data-lucide="linkedin"></i>
+                                </div>
+                                <div class="text-container">
+                                    <span class="label">LinkedIn</span>
+                                    <span class="value">linkedin.com/in/pbs07</span>
+                                </div>
+                            </div>
+                            <button class="copy-social-btn" data-copy="linkedin.com/in/pbs07" title="Copy to clipboard">
+                                <i data-lucide="copy"></i>
+                            </button>
+                        </div>
+
+                        <div class="social-link-card glass-card">
+                            <div class="card-left">
+                                <div class="icon-container github-theme">
+                                    <i data-lucide="github"></i>
+                                </div>
+                                <div class="text-container">
+                                    <span class="label">GitHub</span>
+                                    <span class="value">github.com/PBS-07</span>
+                                </div>
+                            </div>
+                            <button class="copy-social-btn" data-copy="github.com/PBS-07" title="Copy to clipboard">
+                                <i data-lucide="copy"></i>
+                            </button>
+                        </div>
+
+                        <div class="social-link-card glass-card">
+                            <div class="card-left">
+                                <div class="icon-container twitter-theme">
+                                    <i data-lucide="twitter"></i>
+                                </div>
+                                <div class="text-container">
+                                    <span class="label">Twitter / X</span>
+                                    <span class="value">@_PBS_07</span>
+                                </div>
+                            </div>
+                            <button class="copy-social-btn" data-copy="@_PBS_07" title="Copy to clipboard">
+                                <i data-lucide="copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Pane (View 6) -->
+            <div class="page-pane" id="pane-team">
+                <div class="pane-header">
+                    <div>
+                        <h1>Workspace Members</h1>
+                        <p>Invite colleagues and manage role permissions for collaborative QR branding.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-4">
+                    <h3>Current Workspace: NxtQR Enterprise</h3>
+                    <p class="text-muted">You have 3 out of 10 seats filled on the Enterprise Plan.</p>
+                </div>
+            </div>
+
+            <!-- Settings Pane (View 7) -->
+            <div class="page-pane" id="pane-settings">
+                <div class="pane-header">
+                    <div>
+                        <h1>System & Workspace Settings</h1>
+                        <p>Configure custom domains, shortener subdomains, and API Webhooks.</p>
+                    </div>
+                </div>
+                <div class="glass-card p-4">
+                    <h3>Custom Short Domains</h3>
+                    <p class="text-muted mb-4">Set up a branded subdomain for dynamic redirects (e.g., qr.acme.co instead of nxtqr.link/acme).</p>
+                    <div class="form-group">
+                        <label>Branded Subdomain</label>
+                        <input type="text" value="qr.mybrand.co" style="max-width: 400px; display: inline-block; margin-right: 12px;">
+                        <button class="btn btn-primary">Save Domain</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Pane (View 8) -->
+            <div class="page-pane" id="pane-help">
+                <div class="pane-header">
+                    <div>
+                        <h1>Knowledge Base</h1>
+                        <p>Learn how to connect custom tracking parameters and generate printing matrices.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- UI Overlay: Raycast Style Command Palette -->
+    <div class="modal-overlay" id="command-palette-overlay">
+        <div class="command-palette">
+            <div class="palette-input-wrapper">
+                <i data-lucide="search"></i>
+                <input type="text" id="palette-search" placeholder="Type a command or search campaign QR..." autocomplete="off">
+                <span class="palette-esc-badge">ESC</span>
+            </div>
+            <div class="palette-results" id="palette-results">
+                <!-- Group 1: Navigation -->
+                <div class="results-group">
+                    <div class="group-title">Navigation Links</div>
+                    <div class="palette-item" data-action="navigate" data-target="dashboard">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Go to Dashboard</span>
+                        <span class="shortcut-tip">⌘D</span>
+                    </div>
+                    <div class="palette-item" data-action="navigate" data-target="qr-designer">
+                        <i data-lucide="palette"></i>
+                        <span>Open Custom QR Designer</span>
+                        <span class="shortcut-tip">⌘C</span>
+                    </div>
+                    <div class="palette-item" data-action="navigate" data-target="qr-codes">
+                        <i data-lucide="qr-code"></i>
+                        <span>View All QR Codes</span>
+                        <span class="shortcut-tip">⌘Q</span>
+                    </div>
+                    <div class="palette-item" data-action="navigate" data-target="analytics">
+                        <i data-lucide="trending-up"></i>
+                        <span>Open Advanced Analytics</span>
+                        <span class="shortcut-tip">⌘A</span>
+                    </div>
+                </div>
+                <!-- Group 2: Quick Actions -->
+                <div class="results-group">
+                    <div class="group-title">Quick Tasks</div>
+                    <div class="palette-item" data-action="quick-qr" data-type="website">
+                        <i data-lucide="globe"></i>
+                        <span>Quick Link QR Code</span>
+                    </div>
+                    <div class="palette-item" data-action="quick-qr" data-type="wifi">
+                        <i data-lucide="wifi"></i>
+                        <span>Quick WiFi Network QR Code</span>
+                    </div>
+                    <div class="palette-item" data-action="theme-toggle">
+                        <i data-lucide="moon"></i>
+                        <span>Switch Visual Color Theme</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI Overlay: Delete Confirmation dialog -->
+    <div class="modal-overlay" id="delete-modal-overlay">
+        <div class="confirm-dialog-card glass-card">
+            <div class="dialog-icon-warning">
+                <i data-lucide="alert-triangle"></i>
+            </div>
+            <h3>Delete QR Code?</h3>
+            <p>Are you sure you want to delete "<span id="delete-target-name">Workspace URL</span>"? Dynamic links will cease forwarding scans, and all analytic data records associated with it will be permanently deleted.</p>
+            <div class="dialog-actions">
+                <button class="btn btn-outline" id="btn-delete-cancel">Keep Campaign</button>
+                <button class="btn btn-danger" id="btn-delete-confirm">Delete Forever</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="charts.js?v=2"></script>
+    <script src="qr-designer.js?v=2"></script>
+    <script src="app.js?v=2"></script>
+</body>
+</html>

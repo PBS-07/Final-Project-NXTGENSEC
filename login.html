@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In – NxtQR Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="login-styles.css">
+</head>
+<body>
+    <!-- App Login Wrapper -->
+    <div class="login-wrapper">
+        <!-- Background Neon Mesh Bubbles -->
+        <div class="background-glows">
+            <div class="glow-bubble bubble-indigo"></div>
+            <div class="glow-bubble bubble-cyan"></div>
+        </div>
+
+        <!-- Left Column: Holographic Illustration & Feature Details (60% Desktop) -->
+        <section class="login-left" aria-label="Product Features Overview">
+            <!-- Canvas Particle Network -->
+            <canvas id="particles-canvas" class="particles-background"></canvas>
+            
+            <div class="left-content-wrapper">
+                <!-- Headline & Subtitle -->
+                <header class="left-header">
+                    <span class="badge bg-primary-glow">Enterprise QR Platform</span>
+                    <h1>Manage Every QR Code from <span class="gradient-text">One Powerful Platform</span></h1>
+                    <p>Create, customize, track, and manage Static & Dynamic QR Codes with real-time analytics and enterprise-grade security.</p>
+                </header>
+
+                <!-- Floating Glass Showcase Dashboard Elements -->
+                <div class="hologram-showcase">
+                    <!-- Widget 1: Analytics Sparkline -->
+                    <div class="floating-widget widget-scans glass-card">
+                        <div class="widget-header">
+                            <span class="title">Scans Traffic</span>
+                            <span class="change-badge">+142.4%</span>
+                        </div>
+                        <div class="widget-value">42,910</div>
+                        <div class="widget-chart">
+                            <svg viewBox="0 0 100 30" class="spark-svg">
+                                <path d="M0 25 Q15 5 30 18 T60 8 T90 20 T100 5" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Widget 2: Custom WiFi QR status -->
+                    <div class="floating-widget widget-wifi glass-card">
+                        <div class="widget-flex">
+                            <div class="icon-avatar bg-success-glow">
+                                <i data-lucide="wifi"></i>
+                            </div>
+                            <div class="meta">
+                                <span class="label">WiFi Network QR</span>
+                                <span class="value">NxtQR-Guest-WiFi</span>
+                            </div>
+                        </div>
+                        <span class="status-indicator active">Connected</span>
+                    </div>
+
+                    <!-- Widget 3: Scanning Portal Silhouette -->
+                    <div class="floating-widget widget-portal glass-card">
+                        <div class="portal-core">
+                            <i data-lucide="qr-code"></i>
+                            <div class="scanning-beam"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features Grid list -->
+                <ul class="features-list">
+                    <li><i data-lucide="check-circle-2"></i> <span>Dynamic QR Codes</span></li>
+                    <li><i data-lucide="check-circle-2"></i> <span>Real-Time Analytics</span></li>
+                    <li><i data-lucide="check-circle-2"></i> <span>Multi-Link QR Pathways</span></li>
+                    <li><i data-lucide="check-circle-2"></i> <span>Digital Business Cards</span></li>
+                    <li><i data-lucide="check-circle-2"></i> <span>Secure Cloud Storage</span></li>
+                    <li><i data-lucide="check-circle-2"></i> <span>Team Collaboration</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Right Column: Glassmorphic Login Form (40% Desktop) -->
+        <main class="login-right" aria-label="Sign In form section">
+            <!-- Header controls -->
+            <div class="login-top-bar">
+                <!-- Theme Toggle Button -->
+                <button class="icon-toggle-btn" id="login-theme-btn" aria-label="Switch visual color theme">
+                    <i data-lucide="moon" class="dark-icon"></i>
+                    <i data-lucide="sun" class="light-icon hide"></i>
+                </button>
+                <!-- Language Selector -->
+                <div class="lang-selector">
+                    <i data-lucide="languages"></i>
+                    <select aria-label="Language Selector">
+                        <option value="en">English (US)</option>
+                        <option value="de">Deutsch</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Login Container Card -->
+            <div class="login-card-container">
+                <div class="login-card glass-card">
+                    <!-- Brand logo header -->
+                    <div class="brand-logo-header">
+                        <div class="logo-icon-wrap">
+                            <i data-lucide="qr-code"></i>
+                        </div>
+                        <span class="logo-name">Nxt<span>QR</span></span>
+                    </div>
+
+                    <div class="auth-welcome">
+                        <h2>Welcome Back 👋</h2>
+                        <p>Sign in to continue managing your QR ecosystem.</p>
+                    </div>
+
+                    <!-- Main Form -->
+                    <form class="auth-form" id="login-form" novalidate>
+                        <!-- Form Error Banner -->
+                        <div class="form-error-alert hide" id="form-error-banner">
+                            <i data-lucide="alert-circle"></i>
+                            <span id="form-error-text">Please check your email and password credentials.</span>
+                        </div>
+
+                        <!-- Email Input Group (Stripe-like Floating Label) -->
+                        <div class="form-input-group">
+                            <input type="email" id="auth-email" required autocomplete="email" placeholder=" ">
+                            <label for="auth-email">Email Address</label>
+                            <i data-lucide="mail" class="input-icon"></i>
+                        </div>
+
+                        <!-- Password Input Group -->
+                        <div class="form-input-group">
+                            <input type="password" id="auth-password" required autocomplete="current-password" placeholder=" ">
+                            <label for="auth-password">Password</label>
+                            <i data-lucide="lock" class="input-icon"></i>
+                            <button type="button" class="password-toggle-btn" id="password-toggle" aria-label="Toggle password visibility">
+                                <i data-lucide="eye" class="eye-show"></i>
+                                <i data-lucide="eye-off" class="eye-hide hide"></i>
+                            </button>
+                        </div>
+
+                        <!-- Form Actions Row (Remember Me / Forgot Password) -->
+                        <div class="form-actions-row">
+                            <label class="remember-checkbox-label">
+                                <input type="checkbox" id="auth-remember">
+                                <span>Remember Me</span>
+                            </label>
+                            <a href="#" class="forgot-link">Forgot Password?</a>
+                        </div>
+
+                        <!-- Primary Sign In Submit Button -->
+                        <button type="submit" class="btn btn-primary btn-submit" id="btn-sign-in">
+                            <span class="btn-text">Sign In</span>
+                            <span class="btn-loader hide"><i data-lucide="loader-2" class="spin-icon"></i></span>
+                        </button>
+                    </form>
+
+                    <!-- Divider -->
+                    <div class="auth-divider">
+                        <span>OR</span>
+                    </div>
+
+                    <!-- Social Login List -->
+                    <div class="social-login-grid">
+                        <button class="btn btn-outline btn-social" id="btn-google" aria-label="Sign in with Google">
+                            <svg class="social-logo" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M23.7 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.6c-.3 1.5-1.1 2.8-2.4 3.7v3.1h3.9c2.3-2.1 3.6-5.2 3.6-8.8z"/>
+                                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3.1c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.8-2.1-6.8-5H1.3v3.2C3.3 21.3 7.4 24 12 24z"/>
+                                <path fill="#FBBC05" d="M5.2 14.2c-.2-.7-.4-1.4-.4-2.2s.2-1.5.4-2.2V6.6H1.3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3.2z"/>
+                                <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.4 0 3.3 2.7 1.3 6.6l3.9 3.2c1-2.9 3.6-5 6.8-5z"/>
+                            </svg>
+                            <span>Google</span>
+                        </button>
+                        
+                        <button class="btn btn-outline btn-social" id="btn-github" aria-label="Sign in with GitHub">
+                            <svg class="social-logo" viewBox="0 0 24 24">
+                                <path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.5-1.4-1.9-1.4-1.9-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2.1.1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6C20.6 21.8 24 17.3 24 12c0-6.6-5.4-12-12-12z"/>
+                            </svg>
+                            <span>GitHub</span>
+                        </button>
+
+                        <button class="btn btn-outline btn-social" id="btn-microsoft" aria-label="Sign in with Microsoft">
+                            <svg class="social-logo" viewBox="0 0 23 23">
+                                <path fill="#f35325" d="M0 0h11v11H0z"/>
+                                <path fill="#81bc06" d="M12 0h11v11H12z"/>
+                                <path fill="#05a6f0" d="M0 12h11v11H0z"/>
+                                <path fill="#ffba08" d="M12 12h11v11H12z"/>
+                            </svg>
+                            <span>Microsoft</span>
+                        </button>
+                    </div>
+
+                    <!-- Footer Details -->
+                    <footer class="auth-card-footer">
+                        <p class="create-account-text">Don't have an account? <a href="#">Create Account</a></p>
+                        <div class="legal-links">
+                            <a href="#">Terms of Service</a>
+                            <span class="dot-divider">•</span>
+                            <a href="#">Privacy Policy</a>
+                        </div>
+                    </footer>
+                </div>
+
+                <!-- Enterprise Security Badge Info -->
+                <div class="security-badge">
+                    <i data-lucide="shield-check"></i>
+                    <div class="text">
+                        <h4>Enterprise Grade Security</h4>
+                        <p>Protected with encrypted authentication and secure cloud infrastructure.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dynamic Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Script file -->
+    <script src="login.js"></script>
+</body>
+</html>
