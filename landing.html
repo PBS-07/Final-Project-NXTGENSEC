@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Business Card – NxtQR Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-dark: #070B14;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --border: rgba(255, 255, 255, 0.08);
+            --primary: #6366F1;
+            --secondary: #8B5CF6;
+            --accent: #06B6D4;
+            --text-white: #ffffff;
+            --text-gray: #9CA3AF;
+        }
+
+        [data-theme="light"] {
+            --bg-dark: #F3F4F6;
+            --bg-card: rgba(255, 255, 255, 0.75);
+            --border: rgba(0, 0, 0, 0.08);
+            --text-white: #111827;
+            --text-gray: #4B5563;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Animated glows */
+        .background-glows {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .glow-bubble {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            animation: float-bubble 20s infinite ease-in-out alternate;
+        }
+
+        .bubble-1 {
+            width: 80vw;
+            height: 80vw;
+            background: var(--primary);
+            top: -20vw;
+            left: -20vw;
+        }
+
+        .bubble-2 {
+            width: 70vw;
+            height: 70vw;
+            background: var(--secondary);
+            bottom: -15vw;
+            right: -15vw;
+            animation-duration: 25s;
+        }
+
+        @keyframes float-bubble {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(5vw, 5vh) scale(1.1); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        /* Card Container */
+        .landing-container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            z-index: 1;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+        }
+
+        .header-banner {
+            width: 100%;
+            height: 110px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            position: relative;
+        }
+
+        .user-profile-section {
+            margin-top: -45px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .avatar-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 4px solid var(--bg-dark);
+            object-fit: cover;
+            background: #111827;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .user-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .user-title {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .user-org {
+            font-size: 11px;
+            color: var(--text-gray);
+            margin-top: 2px;
+        }
+
+        .user-bio {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-top: 14px;
+            line-height: 1.5;
+            padding: 0 8px;
+        }
+
+        /* Action buttons */
+        .links-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 24px;
+        }
+
+        .action-link-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+            border-radius: 16px;
+            color: var(--text-white);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+
+        .action-link-btn:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .action-link-btn i {
+            color: var(--accent);
+            width: 18px;
+            height: 18px;
+        }
+
+        .vcard-btn {
+            background: var(--primary) !important;
+            border-color: var(--primary) !important;
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+            margin-top: 6px;
+        }
+
+        .vcard-btn:hover {
+            background: var(--secondary) !important;
+            border-color: var(--secondary) !important;
+            transform: translateY(-2px);
+        }
+
+        .vcard-btn i {
+            color: white !important;
+        }
+
+        /* Social icons row */
+        .socials-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 8px 24px 24px 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .social-link-icon {
+            color: var(--text-gray);
+            transition: all 0.2s ease;
+        }
+
+        .social-link-icon:hover {
+            color: var(--text-white);
+            transform: scale(1.15);
+        }
+
+        .social-link-icon i {
+            width: 20px;
+            height: 20px;
+        }
+
+        .branding-footer {
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-gray);
+            opacity: 0.5;
+            padding: 16px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-glows">
+        <div class="glow-bubble bubble-1"></div>
+        <div class="glow-bubble bubble-2"></div>
+    </div>
+
+    <div class="landing-container">
+        <div class="header-banner"></div>
+        <div class="user-profile-section">
+            <img src="image.webp" class="avatar-img" alt="User Photo">
+            <h2 class="user-name" id="user-name">PATIL BHAGATH SAI</h2>
+            <p class="user-title" id="user-title">QA Lead & Security Analyst</p>
+            <p class="user-org" id="user-org">NxtGenSec Workspace</p>
+            <p class="user-bio" id="user-bio">Lead Quality Assurance engineer specializing in web application diagnostics, pen testing, and integration test automation.</p>
+        </div>
+
+        <div class="links-wrapper">
+            <a href="#" class="action-link-btn" id="btn-phone">
+                <i data-lucide="phone"></i>
+                <span id="lbl-phone">+91 98765 43210</span>
+            </a>
+            <a href="#" class="action-link-btn" id="btn-email">
+                <i data-lucide="mail"></i>
+                <span id="lbl-email">patilbhagath07@gmail.com</span>
+            </a>
+            <a href="#" class="action-link-btn" id="btn-web" target="_blank">
+                <i data-lucide="globe"></i>
+                <span>Visit Website</span>
+            </a>
+            <a href="#" class="action-link-btn vcard-btn" id="btn-vcard">
+                <i data-lucide="download-cloud"></i>
+                <span>Add Contact to Phone</span>
+            </a>
+        </div>
+
+        <div class="socials-row">
+            <a href="#" class="social-link-icon" id="link-linkedin" target="_blank"><i data-lucide="linkedin"></i></a>
+            <a href="#" class="social-link-icon" id="link-github" target="_blank"><i data-lucide="github"></i></a>
+            <a href="#" class="social-link-icon" id="link-twitter" target="_blank"><i data-lucide="twitter"></i></a>
+        </div>
+
+        <div class="branding-footer">
+            Powered by NxtQR Platform
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Apply theme matching parent window settings
+            const savedTheme = localStorage.getItem('nxtqr-theme');
+            if (savedTheme === 'light') {
+                document.body.setAttribute('data-theme', 'light');
+            }
+
+            // Load profile data from localStorage
+            let profile = JSON.parse(localStorage.getItem('nxtqr-profile')) || {
+                first: 'PATIL',
+                last: 'BHAGATH SAI',
+                title: 'QA Lead & Security Analyst',
+                org: 'NxtGenSec Workspace',
+                bio: 'Lead Quality Assurance engineer specializing in web application diagnostics, pen testing, and integration test automation.',
+                email: 'patilbhagath07@gmail.com',
+                phone: '+91 98765 43210',
+                web: 'https://nxtqr.link/pbs07',
+                linkedin: 'linkedin.com/in/pbs07',
+                github: 'github.com/PBS-07',
+                twitter: '@_PBS_07'
+            };
+
+            // Parse URL parameters if present as override
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('first')) profile.first = params.get('first');
+            if (params.get('last')) profile.last = params.get('last');
+            if (params.get('title')) profile.title = params.get('title');
+            if (params.get('org')) profile.org = params.get('org');
+            if (params.get('bio')) profile.bio = params.get('bio');
+            if (params.get('email')) profile.email = params.get('email');
+            if (params.get('phone')) profile.phone = params.get('phone');
+            if (params.get('web')) profile.web = params.get('web');
+            if (params.get('linkedin')) profile.linkedin = params.get('linkedin');
+            if (params.get('github')) profile.github = params.get('github');
+            if (params.get('twitter')) profile.twitter = params.get('twitter');
+
+            // Set UI elements
+            document.getElementById('user-name').textContent = `${profile.first} ${profile.last}`;
+            document.getElementById('user-title').textContent = profile.title;
+            document.getElementById('user-org').textContent = profile.org;
+            document.getElementById('user-bio').textContent = profile.bio;
+
+            // Contact actions
+            const phoneBtn = document.getElementById('btn-phone');
+            if (profile.phone) {
+                phoneBtn.href = `tel:${profile.phone}`;
+                document.getElementById('lbl-phone').textContent = profile.phone;
+            } else {
+                phoneBtn.style.display = 'none';
+            }
+
+            const emailBtn = document.getElementById('btn-email');
+            if (emailBtn) {
+                emailBtn.href = `mailto:${profile.email}`;
+                document.getElementById('lbl-email').textContent = profile.email;
+            }
+
+            const webBtn = document.getElementById('btn-web');
+            if (webBtn) {
+                webBtn.href = profile.web ? (profile.web.startsWith('http') ? profile.web : `https://${profile.web}`) : '#';
+            }
+
+            // Social icons
+            document.getElementById('link-linkedin').href = profile.linkedin ? `https://${profile.linkedin.replace('https://', '')}` : '#';
+            document.getElementById('link-github').href = profile.github ? `https://${profile.github.replace('https://', '')}` : '#';
+            document.getElementById('link-twitter').href = profile.twitter ? `https://twitter.com/${profile.twitter.replace('@', '')}` : '#';
+
+            // Build vCard download action
+            document.getElementById('btn-vcard').addEventListener('click', (e) => {
+                e.preventDefault();
+                const vcardText = `BEGIN:VCARD\nVERSION:3.0\nN:${profile.last};${profile.first};;;\nFN:${profile.first} ${profile.last}\nORG:${profile.org}\nTITLE:${profile.title}\nTEL;TYPE=CELL:${profile.phone}\nEMAIL;TYPE=PREF,INTERNET:${profile.email}\nURL:${profile.web}\nNOTE:${profile.bio}\nURL;type=LinkedIn:https://${profile.linkedin}\nURL;type=GitHub:https://${profile.github}\nURL;type=Twitter:https://twitter.com/${profile.twitter.replace('@', '')}\nEND:VCARD`;
+
+                const blob = new Blob([vcardText], { type: 'text/vcard;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.download = `${profile.first.toLowerCase()}-${profile.last.toLowerCase()}-contact.vcf`;
+                a.href = url;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+
+            // Initialize icons
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

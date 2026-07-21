@@ -3,7 +3,15 @@
 // Global variables for QR Customizer state
 let qrCodeInstance = null;
 let uploadedLogoImage = null; // Stores Image object for user file uploads
+function getQRContentForEncoding(content, id) {
+    if (content && (content.startsWith('http://') || content.startsWith('https://')) && id) {
+        return `${window.location.protocol}//${window.location.host}/scan?id=${id}&dest=${encodeURIComponent(content)}`;
+    }
+    return content;
+}
+
 let designerState = {
+    id: Date.now().toString(), // Pre-assign a fresh ID
     type: 'website',
     content: 'https://nxtqr.com/welcome',
     labelName: 'Workspace Web Link',
@@ -152,16 +160,18 @@ function drawQRToCanvas(targetCanvas, exportScale = 1) {
     // Error correction level standard is 'Q' (25% restoration) to allow logo overlays without readability failure
     const errorLevel = (designerState.presetLogo !== 'none' || (designerState.logoType === 'upload' && uploadedLogoImage)) ? 'Q' : 'M';
     
+    const finalContent = getQRContentForEncoding(designerState.content, designerState.id);
     // Choose appropriate typeNumber depending on text length
-    const textLen = designerState.content.length;
+    const textLen = finalContent.length;
     let typeNum = 4;
     if (textLen > 120) typeNum = 10;
     else if (textLen > 70) typeNum = 7;
+    else if (textLen > 32) typeNum = 5;
     
     let qr;
     try {
         qr = qrcode(typeNum, errorLevel);
-        qr.addData(designerState.content);
+        qr.addData(finalContent);
         qr.make();
     } catch (e) {
         console.error("QR Code generation failure", e);
@@ -748,14 +758,16 @@ function initDesignerEventListeners() {
             // Construct a vector SVG content representation string
             const errorLevel = (designerState.presetLogo !== 'none' || (designerState.logoType === 'upload' && uploadedLogoImage)) ? 'Q' : 'M';
             
-            // Dynamically query matrix modules
-            const textLen = designerState.content.length;
+            const finalContent = getQRContentForEncoding(designerState.content, designerState.id);
+            // Choose appropriate typeNumber depending on text length
+            const textLen = finalContent.length;
             let typeNum = 4;
             if (textLen > 120) typeNum = 10;
             else if (textLen > 70) typeNum = 7;
+            else if (textLen > 32) typeNum = 5;
             
             const qrObj = qrcode(typeNum, errorLevel);
-            qrObj.addData(designerState.content);
+            qrObj.addData(finalContent);
             qrObj.make();
             
             const count = qrObj.getModuleCount();
@@ -865,6 +877,74 @@ function initDesignerEventListeners() {
 
             if (window.showToastNotification) {
                 window.showToastNotification('Vector SVG QR saved successfully!', 'success');
+            }
+        });
+    }
+
+    // Save Campaign to Workspace trigger
+    const saveToWorkspaceBtn = document.getElementById('btn-save-to-workspace');
+    if (saveToWorkspaceBtn) {
+        saveToWorkspaceBtn.addEventListener('click', () => {
+            // Read all fields from UI
+            updateDesignerStateFromUI();
+            
+            const currentId = designerState.id;
+            
+            // Check if edit mode or create mode
+            if (currentId) {
+                const existingIndex = qrInventory.findIndex(q => q.id === currentId);
+                if (existingIndex !== -1) {
+                    qrInventory[existingIndex] = {
+                        ...qrInventory[existingIndex],
+                        name: designerState.labelName,
+                        type: designerState.type,
+                        destination: designerState.content,
+                        pattern: designerState.pattern,
+                        eyeStyle: designerState.eyeStyle,
+                        fillStyle: designerState.fillStyle,
+                        fgColor: designerState.fgColor,
+                        gradColor: designerState.gradColor,
+                        bgColor: designerState.bgColor,
+                        frame: designerState.frame,
+                        frameText: designerState.frameText
+                    };
+                    window.showToastNotification('QR campaign updated successfully!', 'success');
+                }
+            } else {
+                // Create Mode: push new item
+                const newQr = {
+                    id: Date.now().toString(),
+                    name: designerState.labelName,
+                    type: designerState.type,
+                    destination: designerState.content,
+                    scans: 0,
+                    created: new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
+                    status: 'active',
+                    pattern: designerState.pattern,
+                    eyeStyle: designerState.eyeStyle,
+                    fillStyle: designerState.fillStyle,
+                    fgColor: designerState.fgColor,
+                    gradColor: designerState.gradColor,
+                    bgColor: designerState.bgColor,
+                    frame: designerState.frame,
+                    frameText: designerState.frameText
+                };
+                qrInventory.push(newQr);
+                window.showToastNotification('New QR campaign saved to workspace!', 'success');
+            }
+            
+            // Persist to localStorage
+            localStorage.setItem('nxtqr-inventory', JSON.stringify(qrInventory));
+            
+            // Reset designer id
+            designerState.id = Date.now().toString();
+            
+            // Redraw grid lists and switch tab
+            if (window.renderQRGrids) {
+                window.renderQRGrids();
+            }
+            if (window.switchTab) {
+                window.switchTab('qr-codes');
             }
         });
     }

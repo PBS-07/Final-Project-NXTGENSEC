@@ -134,23 +134,95 @@ function showToastNotification(message, type = 'info') {
     }, 3000);
 }
 
-/* Form Sign In Submission Validation & Redirection */
+/* Mode toggling state */
+let authMode = 'login'; // 'login' or 'signup'
+
+function initAuthModeToggle() {
+    const footerText = document.getElementById('auth-toggle-text');
+    
+    if (!footerText) return;
+
+    // Use event delegation because the link is recreated dynamically
+    footerText.addEventListener('click', (e) => {
+        if (e.target && e.target.id === 'auth-toggle-link') {
+            e.preventDefault();
+            toggleAuthMode();
+        }
+    });
+}
+
+function toggleAuthMode() {
+    const welcomeTitle = document.getElementById('auth-welcome-title');
+    const welcomeDesc = document.getElementById('auth-welcome-desc');
+    const nameGroup = document.getElementById('name-group');
+    const confirmPasswordGroup = document.getElementById('confirm-password-group');
+    const actionsRow = document.getElementById('form-actions-row');
+    const submitText = document.getElementById('btn-submit-text');
+    const footerText = document.getElementById('auth-toggle-text');
+    const errorBanner = document.getElementById('form-error-banner');
+
+    if (errorBanner) errorBanner.classList.add('hide');
+
+    if (authMode === 'login') {
+        authMode = 'signup';
+        if (welcomeTitle) welcomeTitle.textContent = 'Create Account 🚀';
+        if (welcomeDesc) welcomeDesc.textContent = 'Start managing your QR ecosystem.';
+        if (nameGroup) nameGroup.classList.remove('hide');
+        if (confirmPasswordGroup) confirmPasswordGroup.classList.remove('hide');
+        if (actionsRow) actionsRow.classList.add('hide');
+        if (submitText) submitText.textContent = 'Sign Up';
+        if (footerText) {
+            footerText.innerHTML = 'Already have an account? <a href="#" id="auth-toggle-link">Sign In</a>';
+        }
+    } else {
+        authMode = 'login';
+        if (welcomeTitle) welcomeTitle.textContent = 'Welcome Back 👋';
+        if (welcomeDesc) welcomeDesc.textContent = 'Sign in to continue managing your QR ecosystem.';
+        if (nameGroup) nameGroup.classList.add('hide');
+        if (confirmPasswordGroup) confirmPasswordGroup.classList.add('hide');
+        if (actionsRow) actionsRow.classList.remove('hide');
+        if (submitText) submitText.textContent = 'Sign In';
+        if (footerText) {
+            footerText.innerHTML = "Don't have an account? <a href=\"#\" id=\"auth-toggle-link\">Create Account</a>";
+        }
+    }
+    
+    // Refresh lucide icons for newly inserted toggle links
+    lucide.createIcons();
+}
+
+/* Form Sign In/Up Submission Validation & Redirection */
 function initAuthSubmission() {
     const form = document.getElementById('login-form');
+    const nameInput = document.getElementById('auth-name');
     const emailInput = document.getElementById('auth-email');
     const passwordInput = document.getElementById('auth-password');
+    const confirmPassInput = document.getElementById('auth-confirm-password');
     const errorBanner = document.getElementById('form-error-banner');
     const errorText = document.getElementById('form-error-text');
     const submitBtn = document.getElementById('btn-sign-in');
 
     if (!form || !emailInput || !passwordInput || !submitBtn) return;
 
+    // Seed default user if not exists
+    let registeredUsers = JSON.parse(localStorage.getItem('nxtqr-users')) || [];
+    if (!registeredUsers.find(u => u.email === 'pbs@nxtqr.com')) {
+        registeredUsers.push({
+            name: 'PATIL BHAGATH SAI',
+            email: 'pbs@nxtqr.com',
+            password: 'password123'
+        });
+        localStorage.setItem('nxtqr-users', JSON.stringify(registeredUsers));
+    }
+
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         
-        // Reset Error bounds
+        // Reset styles
+        if (nameInput) nameInput.classList.remove('invalid-field');
         emailInput.classList.remove('invalid-field');
         passwordInput.classList.remove('invalid-field');
+        if (confirmPassInput) confirmPassInput.classList.remove('invalid-field');
         if (errorBanner) errorBanner.classList.add('hide');
 
         const email = emailInput.value.trim();
@@ -159,65 +231,169 @@ function initAuthSubmission() {
         let isValid = true;
         let errorMessage = '';
 
-        // Form Validation Rules
-        if (!email) {
-            emailInput.classList.add('invalid-field');
-            isValid = false;
-            errorMessage = 'Email address field cannot be left blank.';
-        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            emailInput.classList.add('invalid-field');
-            isValid = false;
-            errorMessage = 'Please input a valid email address format.';
-        }
+        // Registration mode validation
+        if (authMode === 'signup') {
+            const name = nameInput ? nameInput.value.trim() : '';
+            const confirmPass = confirmPassInput ? confirmPassInput.value : '';
 
-        if (!password) {
-            passwordInput.classList.add('invalid-field');
-            isValid = false;
-            if (!errorMessage) errorMessage = 'Password field cannot be left blank.';
-        } else if (password.length < 6) {
-            passwordInput.classList.add('invalid-field');
-            isValid = false;
-            if (!errorMessage) errorMessage = 'Password must consist of at least 6 characters.';
-        }
-
-        if (!isValid) {
-            // Trigger visual error warning alerts
-            if (errorBanner && errorText) {
-                errorText.textContent = errorMessage;
-                errorBanner.classList.remove('hide');
+            if (!name) {
+                if (nameInput) nameInput.classList.add('invalid-field');
+                isValid = false;
+                errorMessage = 'Full Name cannot be left blank.';
             }
-            showToastNotification(errorMessage, 'danger');
-            return;
-        }
 
-        // Authentication Loading Sequence Simulation
-        const btnText = submitBtn.querySelector('.btn-text');
-        const btnLoader = submitBtn.querySelector('.btn-loader');
-        
-        if (btnText && btnLoader) {
-            btnText.classList.add('hide');
-            btnLoader.classList.remove('hide');
-            submitBtn.setAttribute('disabled', 'true');
-        }
+            if (!email) {
+                emailInput.classList.add('invalid-field');
+                isValid = false;
+                if (!errorMessage) errorMessage = 'Email address cannot be left blank.';
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailInput.classList.add('invalid-field');
+                isValid = false;
+                if (!errorMessage) errorMessage = 'Please enter a valid email address.';
+            }
 
-        // Wait 1500ms to mock secure cloud authentication
-        setTimeout(() => {
-            showToastNotification('Authentication successful! Directing to NxtQR Dashboard...', 'success');
-            
+            if (!password) {
+                passwordInput.classList.add('invalid-field');
+                isValid = false;
+                if (!errorMessage) errorMessage = 'Password cannot be left blank.';
+            } else if (password.length < 6) {
+                passwordInput.classList.add('invalid-field');
+                isValid = false;
+                if (!errorMessage) errorMessage = 'Password must be at least 6 characters.';
+            }
+
+            if (password !== confirmPass) {
+                if (confirmPassInput) confirmPassInput.classList.add('invalid-field');
+                isValid = false;
+                if (!errorMessage) errorMessage = 'Passwords do not match.';
+            }
+
+            if (!isValid) {
+                if (errorBanner && errorText) {
+                    errorText.textContent = errorMessage;
+                    errorBanner.classList.remove('hide');
+                }
+                showToastNotification(errorMessage, 'danger');
+                return;
+            }
+
+            // Check if user already exists
+            registeredUsers = JSON.parse(localStorage.getItem('nxtqr-users')) || [];
+            if (registeredUsers.find(u => u.email.toLowerCase() === email.toLowerCase())) {
+                emailInput.classList.add('invalid-field');
+                errorMessage = 'An account with this email already exists.';
+                if (errorBanner && errorText) {
+                    errorText.textContent = errorMessage;
+                    errorBanner.classList.remove('hide');
+                }
+                showToastNotification(errorMessage, 'danger');
+                return;
+            }
+
+            // Save user
+            registeredUsers.push({ name, email, password });
+            localStorage.setItem('nxtqr-users', JSON.stringify(registeredUsers));
+
+            // Visual loading sequence simulation
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnLoader = submitBtn.querySelector('.btn-loader');
+            if (btnText && btnLoader) {
+                btnText.classList.add('hide');
+                btnLoader.classList.remove('hide');
+                submitBtn.setAttribute('disabled', 'true');
+            }
+
             setTimeout(() => {
-                // Route to primary dashboard workspace
-                window.location.href = 'index.html';
-            }, 1000);
-        }, 1500);
+                showToastNotification('Account created successfully! Switching to Login...', 'success');
+                setTimeout(() => {
+                    // Reset loaders
+                    if (btnText && btnLoader) {
+                        btnText.classList.remove('hide');
+                        btnLoader.classList.add('hide');
+                        submitBtn.removeAttribute('disabled');
+                    }
+                    toggleAuthMode(); // switch back to login
+                    emailInput.value = email;
+                    passwordInput.value = '';
+                    if (nameInput) nameInput.value = '';
+                    if (confirmPassInput) confirmPassInput.value = '';
+                }, 1000);
+            }, 1200);
+
+        } else {
+            // Login mode validation
+            if (!email) {
+                emailInput.classList.add('invalid-field');
+                isValid = false;
+                errorMessage = 'Email address cannot be left blank.';
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailInput.classList.add('invalid-field');
+                isValid = false;
+                errorMessage = 'Please enter a valid email address.';
+            }
+
+            if (!password) {
+                passwordInput.classList.add('invalid-field');
+                isValid = false;
+                if (!errorMessage) errorMessage = 'Password cannot be left blank.';
+            }
+
+            if (!isValid) {
+                if (errorBanner && errorText) {
+                    errorText.textContent = errorMessage;
+                    errorBanner.classList.remove('hide');
+                }
+                showToastNotification(errorMessage, 'danger');
+                return;
+            }
+
+            // Authenticate
+            registeredUsers = JSON.parse(localStorage.getItem('nxtqr-users')) || [];
+            const user = registeredUsers.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+
+            if (!user) {
+                emailInput.classList.add('invalid-field');
+                passwordInput.classList.add('invalid-field');
+                errorMessage = 'Please check your email and password credentials.';
+                if (errorBanner && errorText) {
+                    errorText.textContent = errorMessage;
+                    errorBanner.classList.remove('hide');
+                }
+                showToastNotification(errorMessage, 'danger');
+                return;
+            }
+
+            // Success loading sequence
+            const btnText = submitBtn.querySelector('.btn-text');
+            const btnLoader = submitBtn.querySelector('.btn-loader');
+            if (btnText && btnLoader) {
+                btnText.classList.add('hide');
+                btnLoader.classList.remove('hide');
+                submitBtn.setAttribute('disabled', 'true');
+            }
+
+            setTimeout(() => {
+                showToastNotification(`Welcome back, ${user.name}! Directing to dashboard...`, 'success');
+                // Store active session
+                localStorage.setItem('nxtqr-session', JSON.stringify({
+                    email: user.email,
+                    name: user.name,
+                    role: user.email === 'pbs@nxtqr.com' ? 'Super Admin' : 'Registered User'
+                }));
+                
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            }, 1200);
+        }
     });
 }
 
-/* Light / Dark Mode Toggle Controls */
+/* Light / Dark Theme Toggle Controls */
 function initThemeToggle() {
     const btn = document.getElementById('login-theme-btn');
     if (!btn) return;
 
-    // Load active settings if saved
     const savedTheme = localStorage.getItem('nxtqr-theme');
     if (savedTheme === 'light') {
         document.body.setAttribute('data-theme', 'light');
@@ -250,6 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
     initParticlesCanvas();
     initPasswordToggle();
+    initAuthModeToggle();
     initAuthSubmission();
     initThemeToggle();
 });

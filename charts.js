@@ -171,18 +171,64 @@ function initSourcesChart() {
         sourcesChartInstance.destroy();
     }
 
+    // Get live data from qrInventory
+    let scansData = {
+        'website': 0,
+        'wifi': 0,
+        'whatsapp': 0,
+        'upi': 0,
+        'vcard': 0
+    };
+
+    if (typeof qrInventory !== 'undefined' && Array.isArray(qrInventory)) {
+        qrInventory.forEach(qr => {
+            const type = (qr.type || '').toLowerCase();
+            const scans = qr.scans || 0;
+            if (type === 'website' || type === 'pdf') {
+                scansData['website'] += scans;
+            } else if (type === 'wifi') {
+                scansData['wifi'] += scans;
+            } else if (type === 'whatsapp') {
+                scansData['whatsapp'] += scans;
+            } else if (type === 'upi') {
+                scansData['upi'] += scans;
+            } else if (type === 'vcard') {
+                scansData['vcard'] += scans;
+            }
+        });
+    }
+
+    const dataValues = [
+        scansData['website'],
+        scansData['wifi'],
+        scansData['whatsapp'],
+        scansData['upi'],
+        scansData['vcard']
+    ];
+
+    const allZero = dataValues.every(val => val === 0);
+    const displayData = allZero ? [1, 1, 1, 1, 1] : dataValues;
+    const backgroundColors = allZero ? [
+        'rgba(255, 255, 255, 0.05)',
+        'rgba(255, 255, 255, 0.05)',
+        'rgba(255, 255, 255, 0.05)',
+        'rgba(255, 255, 255, 0.05)',
+        'rgba(255, 255, 255, 0.05)'
+    ] : [
+        colors.primary,
+        colors.secondary,
+        colors.accent,
+        colors.success,
+        colors.warning
+    ];
+
     sourcesChartInstance = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: ['Mobile Phone', 'Tablet', 'Desktop', 'Other/API'],
+            labels: ['Website Link', 'WiFi', 'WhatsApp', 'UPI', 'Vcard'],
             datasets: [{
-                data: [74, 14, 8, 4],
-                backgroundColor: [
-                    colors.primary,
-                    colors.secondary,
-                    colors.accent,
-                    'rgba(255, 255, 255, 0.08)'
-                ],
+                data: displayData,
+                backgroundColor: backgroundColors,
                 borderColor: 'rgba(17, 24, 23, 0.8)',
                 borderWidth: 3,
                 hoverOffset: 4
@@ -190,6 +236,14 @@ function initSourcesChart() {
         },
         options: {
             plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const value = allZero ? 0 : context.raw;
+                            return `${context.label}: ${value} scans`;
+                        }
+                    }
+                },
                 legend: {
                     position: 'right',
                     labels: {

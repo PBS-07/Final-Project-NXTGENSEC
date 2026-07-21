@@ -18,6 +18,13 @@
     <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
+    <!-- Background Neon Mesh Bubbles -->
+    <div class="background-glows">
+        <div class="glow-bubble bubble-indigo"></div>
+        <div class="glow-bubble bubble-cyan"></div>
+        <div class="glow-bubble bubble-purple"></div>
+    </div>
+
     <!-- App Container -->
     <div class="app-container">
         <!-- Sidebar Panel -->
@@ -72,6 +79,12 @@
                         <a href="#">
                             <i data-lucide="contact"></i>
                             <span class="menu-text">Digital Business Card</span>
+                        </a>
+                    </li>
+                    <li class="menu-item" data-tab="qa-center">
+                        <a href="#">
+                            <i data-lucide="shield-alert" class="text-success"></i>
+                            <span class="menu-text">QA Automation Center</span>
                         </a>
                     </li>
                 </ul>
@@ -221,7 +234,6 @@
                     </div>
                 </div>
 
-                <!-- KPI Metric Cards Grid -->
                 <div class="metrics-grid">
                     <div class="metric-card glow-card">
                         <div class="card-glow"></div>
@@ -232,10 +244,10 @@
                             </div>
                         </div>
                         <div class="metric-body">
-                            <span class="value" id="kpi-total-qrs">1,248</span>
+                            <span class="value" id="kpi-total-qrs">0</span>
                             <div class="change positive">
                                 <i data-lucide="arrow-up-right"></i>
-                                <span>12.4%</span>
+                                <span>0%</span>
                             </div>
                         </div>
                         <div class="sparkline-container">
@@ -244,7 +256,7 @@
                             </svg>
                         </div>
                         <div class="metric-footer">
-                            <span>842 Dynamic • 406 Static</span>
+                            <span>0 Dynamic • 0 Static</span>
                         </div>
                     </div>
 
@@ -257,10 +269,10 @@
                             </div>
                         </div>
                         <div class="metric-body">
-                            <span class="value" id="kpi-dynamic-qrs">842</span>
+                            <span class="value" id="kpi-dynamic-qrs">0</span>
                             <div class="change positive">
                                 <i data-lucide="arrow-up-right"></i>
-                                <span>8.2%</span>
+                                <span>0%</span>
                             </div>
                         </div>
                         <div class="sparkline-container">
@@ -269,7 +281,7 @@
                             </svg>
                         </div>
                         <div class="metric-footer">
-                            <span>67.5% share of workspace</span>
+                            <span>0% share of workspace</span>
                         </div>
                     </div>
 
@@ -282,10 +294,10 @@
                             </div>
                         </div>
                         <div class="metric-body">
-                            <span class="value" id="kpi-total-scans">42,910</span>
+                            <span class="value" id="kpi-total-scans">0</span>
                             <div class="change positive">
                                 <i data-lucide="arrow-up-right"></i>
-                                <span>24.8%</span>
+                                <span>0%</span>
                             </div>
                         </div>
                         <div class="sparkline-container">
@@ -294,7 +306,7 @@
                             </svg>
                         </div>
                         <div class="metric-footer">
-                            <span>Today: 1,842 scans</span>
+                            <span>Today: 0 scans</span>
                         </div>
                     </div>
 
@@ -307,10 +319,10 @@
                             </div>
                         </div>
                         <div class="metric-body">
-                            <span class="value" id="kpi-ctr">78.6%</span>
+                            <span class="value" id="kpi-ctr">0%</span>
                             <div class="change positive">
                                 <i data-lucide="arrow-up-right"></i>
-                                <span>4.1%</span>
+                                <span>0%</span>
                             </div>
                         </div>
                         <div class="sparkline-container">
@@ -321,24 +333,6 @@
                         <div class="metric-footer">
                             <span>Scan to dynamic redirect rate</span>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Interactive Main Chart Card -->
-                <div class="chart-main-card glass-card">
-                    <div class="card-header-flex">
-                        <div>
-                            <h2>Scans & Analytics</h2>
-                            <p>Daily aggregates of scan traffic across active channels</p>
-                        </div>
-                        <div class="chart-controls">
-                            <button class="chart-filter-btn active" data-range="7days">7 Days</button>
-                            <button class="chart-filter-btn" data-range="30days">30 Days</button>
-                            <button class="chart-filter-btn" data-range="12months">12 Months</button>
-                        </div>
-                    </div>
-                    <div class="main-chart-canvas-container">
-                        <canvas id="scansLineChart"></canvas>
                     </div>
                 </div>
 
@@ -425,55 +419,9 @@
 
                         <!-- Traffic Source Pie Chart -->
                         <div class="sources-card glass-card">
-                            <h3>Scans by Device / Source</h3>
+                            <h3>Scans by Device / QR Generation Platform</h3>
                             <div class="sources-chart-wrapper">
                                 <canvas id="sourcesPieChart"></canvas>
-                            </div>
-                        </div>
-
-                        <!-- Top Scan Locations Map Card -->
-                        <div class="map-card glass-card">
-                            <div class="map-header">
-                                <h3>Top Scan Locations</h3>
-                                <span class="badge bg-accent-glow">Live</span>
-                            </div>
-                            <div class="map-countries-list">
-                                <div class="country-row">
-                                    <div class="country-name"><span class="flag">🇺🇸</span> United States</div>
-                                    <div class="country-stats">
-                                        <span class="count">14,240</span>
-                                        <div class="progress-bar-wrap">
-                                            <div class="progress-bar" style="width: 45%; background: var(--primary);"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="country-row">
-                                    <div class="country-name"><span class="flag">🇬🇧</span> United Kingdom</div>
-                                    <div class="country-stats">
-                                        <span class="count">9,410</span>
-                                        <div class="progress-bar-wrap">
-                                            <div class="progress-bar" style="width: 30%; background: var(--secondary);"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="country-row">
-                                    <div class="country-name"><span class="flag">🇩🇪</span> Germany</div>
-                                    <div class="country-stats">
-                                        <span class="count">7,820</span>
-                                        <div class="progress-bar-wrap">
-                                            <div class="progress-bar" style="width: 25%; background: var(--accent);"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="country-row">
-                                    <div class="country-name"><span class="flag">🇮🇳</span> India</div>
-                                    <div class="country-stats">
-                                        <span class="count">5,440</span>
-                                        <div class="progress-bar-wrap">
-                                            <div class="progress-bar" style="width: 18%; background: var(--success);"></div>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -931,6 +879,10 @@
                                     <i data-lucide="download"></i>
                                     <span>Save & Export PNG</span>
                                 </button>
+                                <button class="btn btn-success col-span-2" id="btn-save-to-workspace" style="margin-top: 8px; width: 100%;">
+                                    <i data-lucide="folder-plus"></i>
+                                    <span>Save Campaign to Workspace</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -1001,6 +953,7 @@
                         <i data-lucide="upload"></i>
                         <span>Upload File</span>
                     </button>
+                    <input type="file" id="hidden-file-uploader" style="display:none;">
                 </div>
                 
                 <div class="file-grid glass-card">
@@ -1009,28 +962,10 @@
                         <span>Linked QR</span>
                         <span>Size</span>
                         <span>Date Uploaded</span>
-                        <th class="text-right">Actions</th>
+                        <div class="text-right">Actions</div>
                     </div>
-                    <div class="file-grid-row">
-                        <div class="file-name-cell"><i data-lucide="file-text" class="text-danger"></i> Q3-Promo-Flyer.pdf</div>
-                        <div>Q3 Dynamic Promo</div>
-                        <div>4.2 MB</div>
-                        <div>Jul 10, 2026</div>
-                        <div class="text-right"><button class="btn-icon"><i data-lucide="trash-2"></i></button></div>
-                    </div>
-                    <div class="file-grid-row">
-                        <div class="file-name-cell"><i data-lucide="image" class="text-primary"></i> Company-Brand-Logo.png</div>
-                        <div>Corporate Link QR</div>
-                        <div>240 KB</div>
-                        <div>Jun 18, 2026</div>
-                        <div class="text-right"><button class="btn-icon"><i data-lucide="trash-2"></i></button></div>
-                    </div>
-                    <div class="file-grid-row">
-                        <div class="file-name-cell"><i data-lucide="file" class="text-warning"></i> Menu-Items-List.json</div>
-                        <div>Restaurant QR</div>
-                        <div>12 KB</div>
-                        <div>May 05, 2026</div>
-                        <div class="text-right"><button class="btn-icon"><i data-lucide="trash-2"></i></button></div>
+                    <div id="file-grid-rows-container">
+                        <!-- Dynamic file list loaded by app.js -->
                     </div>
                 </div>
             </div>
@@ -1039,88 +974,130 @@
             <div class="page-pane" id="pane-profile">
                 <div class="pane-header">
                     <div>
-                        <h1>Digital Business Card</h1>
-                        <p>Manage public links, profiles, and scan redirect pathways.</p>
-                    </div>
-                </div>
-                
-                <!-- Profile Header Card (Glassmorphic) -->
-                <div class="profile-header-card glass-card mb-4 p-4">
-                    <div class="profile-header-flex">
-                        <img src="image.webp" alt="PATIL BHAGATH SAI" class="profile-header-avatar">
-                        <div class="profile-header-info">
-                            <h2>PATIL BHAGATH SAI</h2>
-                            <p class="profile-header-subtitle">pbs@nxtqr.com</p>
-                            <span class="badge bg-primary-glow">Enterprise Owner</span>
-                        </div>
+                        <h1>Digital Business Card Creator</h1>
+                        <p>Configure your digital identity, publish a branded mobile landing page, and generate vCard QR pathways.</p>
                     </div>
                 </div>
 
-                <!-- Contact & Social Links Section -->
-                <div class="social-links-section">
-                    <div class="section-title">
-                        <i data-lucide="at-sign" class="text-accent"></i>
-                        <span>Contact & Social Links</span>
-                    </div>
-                    <div class="social-links-grid">
-                        <div class="social-link-card glass-card">
-                            <div class="card-left">
-                                <div class="icon-container mail-theme">
+                <div class="designer-layout-grid">
+                    <!-- Column 1: Card Configuration Form -->
+                    <div class="designer-settings-card glass-card">
+                        <div class="settings-accordion active">
+                            <div class="accordion-header">
+                                <div class="header-title">
+                                    <i data-lucide="user"></i>
+                                    <span>Personal & Company Details</span>
+                                </div>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="vc-input-first">First Name</label>
+                                        <input type="text" id="vc-input-first" value="PATIL">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="vc-input-last">Last Name</label>
+                                        <input type="text" id="vc-input-last" value="BHAGATH SAI">
+                                    </div>
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label for="vc-input-title">Job Title</label>
+                                    <input type="text" id="vc-input-title" value="QA Lead & Security Analyst">
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label for="vc-input-org">Organization / Company</label>
+                                    <input type="text" id="vc-input-org" value="NxtGenSec Workspace">
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label for="vc-input-bio">Professional Bio</label>
+                                    <textarea id="vc-input-bio" placeholder="Brief intro about yourself...">Lead Quality Assurance engineer specializing in web application diagnostics, pen testing, and integration test automation.</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-accordion active mt-3">
+                            <div class="accordion-header">
+                                <div class="header-title">
                                     <i data-lucide="mail"></i>
-                                </div>
-                                <div class="text-container">
-                                    <span class="label">Email</span>
-                                    <span class="value">patilbhagath07@gmail.com</span>
+                                    <span>Contact & Social Links</span>
                                 </div>
                             </div>
-                            <button class="copy-social-btn" data-copy="patilbhagath07@gmail.com" title="Copy to clipboard">
-                                <i data-lucide="copy"></i>
-                            </button>
+                            <div class="accordion-content">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="vc-input-email">Email Address</label>
+                                        <input type="email" id="vc-input-email" value="patilbhagath07@gmail.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="vc-input-phone">Phone Number</label>
+                                        <input type="tel" id="vc-input-phone" value="+91 98765 43210">
+                                    </div>
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label for="vc-input-web">Website URL</label>
+                                    <input type="url" id="vc-input-web" value="https://nxtqr.link/pbs07">
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label for="vc-input-linkedin">LinkedIn Profile URL</label>
+                                    <input type="text" id="vc-input-linkedin" value="linkedin.com/in/pbs07">
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label for="vc-input-github">GitHub Profile URL</label>
+                                    <input type="text" id="vc-input-github" value="github.com/PBS-07">
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label for="vc-input-twitter">Twitter / X Handle</label>
+                                    <input type="text" id="vc-input-twitter" value="@_PBS_07">
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="social-link-card glass-card">
-                            <div class="card-left">
-                                <div class="icon-container linkedin-theme">
-                                    <i data-lucide="linkedin"></i>
-                                </div>
-                                <div class="text-container">
-                                    <span class="label">LinkedIn</span>
-                                    <span class="value">linkedin.com/in/pbs07</span>
-                                </div>
-                            </div>
-                            <button class="copy-social-btn" data-copy="linkedin.com/in/pbs07" title="Copy to clipboard">
-                                <i data-lucide="copy"></i>
+                        <div style="margin-top: 20px; display: flex; gap: 12px;">
+                            <button class="btn btn-primary" id="btn-save-bizcard" style="flex: 1;">
+                                <i data-lucide="save"></i>
+                                <span>Save & Generate QR</span>
+                            </button>
+                            <button class="btn btn-outline" id="btn-download-vcard">
+                                <i data-lucide="download"></i>
+                                <span>vCard</span>
                             </button>
                         </div>
+                    </div>
 
-                        <div class="social-link-card glass-card">
-                            <div class="card-left">
-                                <div class="icon-container github-theme">
-                                    <i data-lucide="github"></i>
-                                </div>
-                                <div class="text-container">
-                                    <span class="label">GitHub</span>
-                                    <span class="value">github.com/PBS-07</span>
+                    <!-- Column 2: Live Responsive Preview & QR Code -->
+                    <div class="designer-preview-column">
+                        <div class="preview-sticky-card glass-card p-4">
+                            <span class="badge bg-primary-glow mb-3">Live Mobile Landing Preview</span>
+                            
+                            <!-- Inside a mockup mobile frame -->
+                            <div class="mobile-frame-mockup">
+                                <div class="mobile-screen-content">
+                                    <div class="mobile-header-pic"></div>
+                                    <div class="mobile-user-card">
+                                        <img src="image.webp" class="mobile-avatar" id="prev-avatar">
+                                        <h3 id="prev-name">PATIL BHAGATH SAI</h3>
+                                        <p class="prev-title-org" id="prev-title-org">QA Lead & Security Analyst • NxtGenSec Workspace</p>
+                                        <p class="prev-bio" id="prev-bio">Lead Quality Assurance engineer specializing in web application diagnostics, pen testing, and integration test automation.</p>
+                                    </div>
+                                    <div class="mobile-links-container">
+                                        <a href="#" class="mob-link-btn" id="prev-btn-phone"><i data-lucide="phone"></i><span id="prev-lbl-phone">+91 98765 43210</span></a>
+                                        <a href="#" class="mob-link-btn" id="prev-btn-email"><i data-lucide="mail"></i><span id="prev-lbl-email">patilbhagath07@gmail.com</span></a>
+                                        <a href="#" class="mob-link-btn" id="prev-btn-web"><i data-lucide="globe"></i><span>Visit Website</span></a>
+                                        <div class="mob-social-row">
+                                            <a href="#" id="prev-social-linkedin"><i data-lucide="linkedin"></i></a>
+                                            <a href="#" id="prev-social-github"><i data-lucide="github"></i></a>
+                                            <a href="#" id="prev-social-twitter"><i data-lucide="twitter"></i></a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                            <button class="copy-social-btn" data-copy="github.com/PBS-07" title="Copy to clipboard">
-                                <i data-lucide="copy"></i>
-                            </button>
-                        </div>
-
-                        <div class="social-link-card glass-card">
-                            <div class="card-left">
-                                <div class="icon-container twitter-theme">
-                                    <i data-lucide="twitter"></i>
-                                </div>
-                                <div class="text-container">
-                                    <span class="label">Twitter / X</span>
-                                    <span class="value">@_PBS_07</span>
+                            
+                            <div class="qr-preview-box-profile mt-4 text-center">
+                                <p class="text-muted mb-2">Scan to open digital profile card</p>
+                                <div class="qr-canvas-profile-wrapper" style="display: flex; justify-content: center; margin-top: 10px;">
+                                    <canvas id="profileQRCanvas" width="160" height="160" style="border-radius: 8px; border: 1px solid var(--border); padding: 8px; background: white;"></canvas>
                                 </div>
                             </div>
-                            <button class="copy-social-btn" data-copy="@_PBS_07" title="Copy to clipboard">
-                                <i data-lucide="copy"></i>
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -1133,10 +1110,32 @@
                         <h1>Workspace Members</h1>
                         <p>Invite colleagues and manage role permissions for collaborative QR branding.</p>
                     </div>
+                    <button class="btn btn-primary" id="btn-invite-member">
+                        <i data-lucide="user-plus"></i>
+                        <span>Invite Member</span>
+                    </button>
                 </div>
-                <div class="glass-card p-4">
+                <div class="glass-card p-4 mb-4">
                     <h3>Current Workspace: NxtQR Enterprise</h3>
-                    <p class="text-muted">You have 3 out of 10 seats filled on the Enterprise Plan.</p>
+                    <p class="text-muted" id="team-seats-text">You have 3 out of 10 seats filled on the Enterprise Plan.</p>
+                </div>
+                <div class="activity-table-card glass-card p-0">
+                    <div class="table-responsive-container">
+                        <table class="qr-activity-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role Permission</th>
+                                    <th>Status</th>
+                                    <th class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="team-table-body">
+                                <!-- Loaded dynamically by app.js -->
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
 
@@ -1151,10 +1150,9 @@
                 <div class="glass-card p-4">
                     <h3>Custom Short Domains</h3>
                     <p class="text-muted mb-4">Set up a branded subdomain for dynamic redirects (e.g., qr.acme.co instead of nxtqr.link/acme).</p>
-                    <div class="form-group">
-                        <label>Branded Subdomain</label>
-                        <input type="text" value="qr.mybrand.co" style="max-width: 400px; display: inline-block; margin-right: 12px;">
-                        <button class="btn btn-primary">Save Domain</button>
+                    <div class="form-group" style="display: flex; gap: 12px; align-items: center; width: 100%;">
+                        <input type="text" id="settings-domain-input" value="qr.mybrand.co" style="max-width: 400px; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: rgba(255,255,255,0.03); color: white; flex: 1;">
+                        <button class="btn btn-primary" id="settings-domain-btn">Save Domain</button>
                     </div>
                 </div>
             </div>
@@ -1165,6 +1163,137 @@
                     <div>
                         <h1>Knowledge Base</h1>
                         <p>Learn how to connect custom tracking parameters and generate printing matrices.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QA Automation Center Pane (View 9) -->
+            <div class="page-pane" id="pane-qa-center">
+                <div class="pane-header">
+                    <div>
+                        <h1>QA Test Automation Center</h1>
+                        <p>Simulate and verify authentication constraints, API vulnerabilities, database sanitization checks, and rate limiters.</p>
+                    </div>
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn btn-primary" id="btn-run-tests">
+                            <i data-lucide="play-circle"></i>
+                            <span>Run Automated Test Suite</span>
+                        </button>
+                        <button class="btn btn-outline" id="btn-export-tests-json">
+                            <i data-lucide="download"></i>
+                            <span>Export JSON Report</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QA Metrics Header -->
+                <div class="metrics-grid">
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="title">Total Tests Executed</span>
+                            <i data-lucide="beaker" class="text-primary"></i>
+                        </div>
+                        <div class="metric-body">
+                            <span class="value" id="qa-total-count">0</span>
+                            <span class="subtext">Completed Assertions</span>
+                        </div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="title">Passed Checks</span>
+                            <i data-lucide="check-circle" class="text-success"></i>
+                        </div>
+                        <div class="metric-body">
+                            <span class="value text-success" id="qa-passed-count">0</span>
+                            <span class="subtext">Successful validations</span>
+                        </div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="title">Failed Checks</span>
+                            <i data-lucide="x-circle" class="text-danger"></i>
+                        </div>
+                        <div class="metric-body">
+                            <span class="value text-danger" id="qa-failed-count">0</span>
+                            <span class="subtext">Errors detected</span>
+                        </div>
+                    </div>
+                    <div class="metric-card glass-card">
+                        <div class="metric-header">
+                            <span class="title">Coverage Status</span>
+                            <i data-lucide="shield-check" class="text-accent"></i>
+                        </div>
+                        <div class="metric-body">
+                            <span class="value" id="qa-coverage-text">N/A</span>
+                            <span class="subtext" id="qa-coverage-desc">Idle State</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="designer-layout-grid mt-4">
+                    <!-- Left: Terminal Log Console -->
+                    <div class="designer-settings-card glass-card" style="display: flex; flex-direction: column;">
+                        <h3 class="mb-3"><i data-lucide="terminal" class="text-accent" style="display:inline-block; vertical-align:middle; margin-right:6px;"></i>Automation Log Console</h3>
+                        <div id="qa-console" style="flex: 1; min-height: 320px; background: #020617; border: 1px solid #1e293b; border-radius: 12px; padding: 16px; font-family: monospace; font-size: 11px; overflow-y: auto; color: #cbd5e1; line-height: 1.5; white-space: pre-wrap;">[Console Ready] Waiting for test execution trigger... Click "Run Automated Test Suite" above to launch.</div>
+                    </div>
+
+                    <!-- Right: Test Groups Checklist -->
+                    <div class="designer-preview-column">
+                        <div class="preview-sticky-card glass-card p-4">
+                            <h3 class="mb-3"><i data-lucide="list-checks" class="text-primary" style="display:inline-block; vertical-align:middle; margin-right:6px;"></i>Test Scenarios & Assertions</h3>
+                            
+                            <div class="qa-groups-list" style="display: flex; flex-direction: column; gap: 16px;">
+                                <!-- Group 1: Auth -->
+                                <div class="qa-group-box" style="border: 1px solid var(--border); border-radius: 12px; padding: 12px;">
+                                    <h4 style="display: flex; justify-content: space-between; font-size:12px; color:white; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 8px;">
+                                        <span>Authentication Security Scenarios</span>
+                                        <span class="text-muted" id="group-status-auth" style="font-size:10px;">IDLE</span>
+                                    </h4>
+                                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 11px; color: var(--text-gray);">
+                                        <li id="test-auth-empty" style="display: flex; align-items: center; gap: 8px;"><i data-lucide="circle" style="width:12px; height:12px;"></i> Assert empty credentials reject</li>
+                                        <li id="test-auth-invalid" style="display: flex; align-items: center; gap: 8px;"><i data-lucide="circle" style="width:12px; height:12px;"></i> Assert incorrect email/password mismatch rejects</li>
+                                        <li id="test-auth-valid" style="display: flex; align-items: center; gap: 8px;"><i data-lucide="circle" style="width:12px; height:12px;"></i> Assert registered user credentials login successfully</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Group 2: CRUD -->
+                                <div class="qa-group-box" style="border: 1px solid var(--border); border-radius: 12px; padding: 12px;">
+                                    <h4 style="display: flex; justify-content: space-between; font-size:12px; color:white; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 8px;">
+                                        <span>QR CRUD State Integrity Checks</span>
+                                        <span class="text-muted" id="group-status-crud" style="font-size:10px;">IDLE</span>
+                                    </h4>
+                                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 11px; color: var(--text-gray);">
+                                        <li id="test-crud-create" style="display: flex; align-items: center; gap: 8px;"><i data-lucide="circle" style="width:12px; height:12px;"></i> Assert new QR campaigns append to state</li>
+                                        <li id="test-crud-update" style="display: flex; align-items: center; gap: 8px;"><i data-lucide="circle" style="width:12px; height:12px;"></i> Assert editing dynamic configurations updates record details</li>
+                                        <li id="test-crud-delete" style="display: flex; align-items: center; gap: 8px;"><i data-lucide="circle" style="width:12px; height:12px;"></i> Assert deleting campaign removes it from workspace</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Group 3: Security Sanitizers -->
+                                <div class="qa-group-box" style="border: 1px solid var(--border); border-radius: 12px; padding: 12px;">
+                                    <h4 style="display: flex; justify-content: space-between; font-size:12px; color:white; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 8px;">
+                                        <span>Security Sanitization Audit (XSS/SQLi)</span>
+                                        <span class="text-muted" id="group-status-security" style="font-size:10px;">IDLE</span>
+                                    </h4>
+                                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 11px; color: var(--text-gray);">
+                                        <li id="test-sec-xss" style="display: flex; align-items: center; gap: 8px;"><i data-lucide="circle" style="width:12px; height:12px;"></i> Assert HTML script injection vectors are sanitized</li>
+                                        <li id="test-sec-sqli" style="display: flex; align-items: center; gap: 8px;"><i data-lucide="circle" style="width:12px; height:12px;"></i> Assert SQL payload quotes escape input bounds</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Group 4: Redirection & API Limits -->
+                                <div class="qa-group-box" style="border: 1px solid var(--border); border-radius: 12px; padding: 12px;">
+                                    <h4 style="display: flex; justify-content: space-between; font-size:12px; color:white; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 8px;">
+                                        <span>API Redirection & Rate Limit Simulation</span>
+                                        <span class="text-muted" id="group-status-api" style="font-size:10px;">IDLE</span>
+                                    </h4>
+                                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 11px; color: var(--text-gray);">
+                                        <li id="test-api-redirect" style="display: flex; align-items: center; gap: 8px;"><i data-lucide="circle" style="width:12px; height:12px;"></i> Assert dynamic path routing translates correctly</li>
+                                        <li id="test-api-ratelimit" style="display: flex; align-items: center; gap: 8px;"><i data-lucide="circle" style="width:12px; height:12px;"></i> Assert request spike triggers 429 status code</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1245,6 +1374,7 @@
     <!-- Scripts -->
     <script src="charts.js?v=2"></script>
     <script src="qr-designer.js?v=2"></script>
+    <script src="qa-runner.js?v=2"></script>
     <script src="app.js?v=2"></script>
 </body>
 </html>
