@@ -5,7 +5,7 @@ let qrCodeInstance = null;
 let uploadedLogoImage = null; // Stores Image object for user file uploads
 function getQRContentForEncoding(content, id) {
     if (content && (content.startsWith('http://') || content.startsWith('https://')) && id) {
-        return `${window.location.protocol}//${window.location.host}/scan?id=${id}&dest=${encodeURIComponent(content)}`;
+        return `${window.location.protocol}//${window.location.host}/scan.html?id=${id}&dest=${encodeURIComponent(content)}`;
     }
     return content;
 }

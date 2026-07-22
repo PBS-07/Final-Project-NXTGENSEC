@@ -45,11 +45,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     json.dump(scans_db, f)
                 
             # Perform redirect
-            self.send_response(302)
-            self.send_header('Location', dest if dest else '/')
-            self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
-            self.end_headers()
-            return
+            if dest:
+                self.send_response(302)
+                self.send_header('Location', dest)
+                self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
+                self.end_headers()
+                return
+            else:
+                self.path = '/scan.html' + ('?' + parsed_url.query if parsed_url.query else '')
             
         elif parsed_url.path == '/api/scans':
             db_path = 'scans_db.json'
